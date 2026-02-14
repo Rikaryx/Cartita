@@ -79,8 +79,8 @@ body{
 /* 💌 Contenedor */
 .container{
     position:relative;
-    width:700px;
-    height:450px;
+    width:750px;
+    height:500px;
     perspective:1200px;
     cursor:pointer;
     display:none;
@@ -162,19 +162,34 @@ body{
 .letter{
     position:absolute;
     width:92%;
-    height:600px;
+    height:420px;
     background:white;
-    border-radius:18px;
-    top:40px;
+    border-radius:15px;
+    top:140px;
     left:4%;
     padding:40px;
     box-sizing:border-box;
-    transform:translateY(300px);
-    transition:transform 1.8s ease, opacity 1s ease;
+    transition:top 1.5s ease, opacity 1s ease;
     box-shadow:0 25px 50px rgba(0,0,0,0.3);
     overflow-y:auto;
     opacity:0;
     z-index:1;
+}
+
+/* Cuando se abre */
+.container.open .flap{
+    transform:rotateX(180deg);
+}
+
+.container.open .letter{
+    top:-60px;
+    opacity:1;
+    z-index:5;
+}
+
+.container.open .front-text{
+    opacity:0;
+    transition:opacity 0.6s ease;
 }
 
 /* Scroll bonito */
@@ -184,20 +199,6 @@ body{
 .letter::-webkit-scrollbar-thumb{
     background:#ff69b4;
     border-radius:10px;
-}
-
-/* Cuando abre */
-.container.open .flap{
-    transform:rotateX(180deg);
-}
-.container.open .letter{
-    transform:translateY(-220px);
-    opacity:1;
-    z-index:5;
-}
-.container.open .front-text{
-    opacity:0;
-    transition:opacity 0.6s ease;
 }
 
 .text{
@@ -238,6 +239,7 @@ body{
         <div class="flap"></div>
 
         <div class="letter">
+            <h2 style="margin-top:0;color:#c2185b;">Para mi Lunita 💖</h2>
             <div class="text" id="typedText"></div>
             <div class="inside-date">14/02/26</div>
         </div>
@@ -264,9 +266,14 @@ function checkPassword(){
 /* 💌 Abrir solo una vez */
 function openLetter(){
     if(opened) return;
-    opened=true;
+    opened = true;
+
     document.querySelector('.container').classList.add('open');
     document.getElementById("music").play();
+
+    const letter = document.querySelector(".letter");
+    letter.scrollTop = 0;
+
     typeWriter();
 }
 
