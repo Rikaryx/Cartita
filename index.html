@@ -16,6 +16,20 @@ body{
     font-family:'Georgia',serif;
 }
 
+/* 🌙 Overlay oscuro */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0);
+    transition:background 1s ease;
+    pointer-events:none;
+    z-index:2;
+}
+
+.overlay.active{
+    background:rgba(0,0,0,0.5);
+}
+
 /* 🔐 Pantalla contraseña */
 .lock-screen{
     position:absolute;
@@ -56,6 +70,7 @@ body{
     perspective:1200px;
     cursor:pointer;
     display:none;
+    z-index:3;
 }
 
 /* Sobre */
@@ -173,6 +188,23 @@ body{
     border-radius:10px;
 }
 
+/* 🌸 Pétalos */
+.petal{
+    position:fixed;
+    top:-30px;
+    font-size:18px;
+    pointer-events:none;
+    animation:fall linear forwards;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
 .text{
     margin-top:20px;
     font-size:18px;
@@ -190,6 +222,8 @@ body{
 </head>
 
 <body>
+
+<div class="overlay" id="overlay"></div>
 
 <div class="lock-screen" id="lockScreen">
     <h2>🔐 Ingresa la contraseña</h2>
@@ -238,6 +272,7 @@ body{
 
 <script>
 let opened=false;
+let petalInterval;
 
 /* 🔐 Contraseña */
 function checkPassword(){
@@ -254,12 +289,29 @@ function checkPassword(){
 function openLetter(){
     if(opened) return;
     opened=true;
+
     document.querySelector('.container').classList.add('open');
+    document.getElementById("overlay").classList.add("active");
 
     const letter=document.querySelector(".letter");
     letter.scrollTop=0;
 
     typeWriter();
+
+    // 🌸 Empiezan pétalos al abrir
+    petalInterval=setInterval(createPetal,1200);
+}
+
+/* 🌸 Crear pétalos suaves */
+function createPetal(){
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML="🌸";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(Math.random()*4+6)+"s";
+    petal.style.opacity=Math.random();
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),10000);
 }
 
 /* ⌨️ Máquina de escribir */
