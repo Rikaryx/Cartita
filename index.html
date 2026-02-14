@@ -48,44 +48,15 @@ body{
     font-weight:bold;
 }
 
-/* ✨ Luces */
-.sparkle{
-    position:absolute;
-    width:4px;
-    height:4px;
-    background:white;
-    border-radius:50%;
-    animation:twinkle 2s infinite alternate;
-}
-@keyframes twinkle{
-    from{opacity:0.3;}
-    to{opacity:1;transform:scale(1.8);}
-}
-
-/* 🌸 Pétalos */
-.petal{
-    position:absolute;
-    top:-20px;
-    font-size:22px;
-    animation:fall linear forwards;
-}
-@keyframes fall{
-    to{
-        transform:translateY(110vh) rotate(360deg);
-        opacity:0;
-    }
-}
-
 /* 💌 Contenedor */
 .container{
     position:relative;
     width:750px;
-    height:600px; /* más espacio */
+    height:600px;
     perspective:1200px;
     cursor:pointer;
     display:none;
 }
-
 
 /* Sobre */
 .envelope{
@@ -163,7 +134,7 @@ body{
 .letter{
     position:absolute;
     width:92%;
-    max-height:480px; /* límite máximo */
+    max-height:500px;
     background:white;
     border-radius:15px;
     top:140px;
@@ -183,7 +154,7 @@ body{
 }
 
 .container.open .letter{
-    top:40px;
+    top:60px;
     opacity:1;
     z-index:5;
 }
@@ -242,13 +213,28 @@ body{
         <div class="letter">
             <h2 style="margin-top:0;color:#c2185b;">Para mi Lunita 💖</h2>
             <div class="text" id="typedText"></div>
+
+            <div style="margin-top:30px;">
+                <p style="text-align:center; color:#c2185b; font-weight:bold;">
+                    🎵 Nuestra canción 💖
+                </p>
+
+                <iframe 
+                style="border-radius:12px" 
+                src="https://open.spotify.com/embed/track/2GiJYvgVaD2HtM8GqD9EgQ" 
+                width="100%" 
+                height="152" 
+                frameBorder="0" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+                </iframe>
+            </div>
+
             <div class="inside-date">14/02/26</div>
         </div>
 
     </div>
 </div>
-
-<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b3c6b.mp3?filename=romantic-piano-110624.mp3"></audio>
 
 <script>
 let opened=false;
@@ -267,13 +253,11 @@ function checkPassword(){
 /* 💌 Abrir solo una vez */
 function openLetter(){
     if(opened) return;
-    opened = true;
-
+    opened=true;
     document.querySelector('.container').classList.add('open');
-    document.getElementById("music").play();
 
-    const letter = document.querySelector(".letter");
-    letter.scrollTop = 0;
+    const letter=document.querySelector(".letter");
+    letter.scrollTop=0;
 
     typeWriter();
 }
@@ -298,29 +282,6 @@ function typeWriter(){
         setTimeout(typeWriter,28);
     }
 }
-
-/* ✨ Luces */
-function createSparkle(){
-    const s=document.createElement("div");
-    s.classList.add("sparkle");
-    s.style.left=Math.random()*100+"vw";
-    s.style.top=Math.random()*100+"vh";
-    document.body.appendChild(s);
-    setTimeout(()=>s.remove(),2000);
-}
-setInterval(createSparkle,200);
-
-/* 🌸 Pétalos */
-function createPetal(){
-    const p=document.createElement("div");
-    p.classList.add("petal");
-    p.innerHTML="🌸";
-    p.style.left=Math.random()*100+"vw";
-    p.style.animationDuration=(Math.random()*3+4)+"s";
-    document.body.appendChild(p);
-    setTimeout(()=>p.remove(),7000);
-}
-setInterval(createPetal,600);
 </script>
 
 </body>
