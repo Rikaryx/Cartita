@@ -8,46 +8,65 @@
 body {
     margin: 0;
     height: 100vh;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #ff9ecf, #ff69b4, #ff85c1);
-    overflow: hidden;
+    background: radial-gradient(circle at top, #ffc0cb, #ff69b4 70%);
     font-family: 'Georgia', serif;
 }
 
-/* Corazones flotando */
-.heart {
+/* Luces brillando */
+.sparkle {
     position: absolute;
-    color: rgba(255,255,255,0.8);
-    animation: float 6s linear infinite;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
 }
 
-@keyframes float {
-    0% { transform: translateY(100vh); opacity: 1; }
-    100% { transform: translateY(-10vh); opacity: 0; }
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.8); }
 }
 
-/* Contenedor del sobre */
+/* Nombre flotando */
+.name-bg {
+    position: absolute;
+    font-size: 60px;
+    color: rgba(255,255,255,0.15);
+    font-weight: bold;
+    animation: floatName 6s ease-in-out infinite;
+}
+
+@keyframes floatName {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Contenedor */
 .container {
     position: relative;
-    width: 350px;
+    width: 380px;
     height: 250px;
+    perspective: 1000px;
     cursor: pointer;
 }
 
-/* Parte base del sobre */
+/* Sobre base */
 .envelope {
     position: absolute;
     width: 100%;
     height: 100%;
     background: #fff0f5;
     border-radius: 12px;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     overflow: hidden;
 }
 
-/* Tapa triangular */
+/* Tapa */
 .flap {
     position: absolute;
     width: 100%;
@@ -55,49 +74,54 @@ body {
     background: #ffc0cb;
     clip-path: polygon(0 0, 50% 60%, 100% 0);
     transform-origin: top;
-    transition: transform 0.8s ease;
+    transition: transform 1s ease;
     z-index: 2;
 }
 
-/* Carta interna */
+/* Carta */
 .letter {
     position: absolute;
     width: 90%;
-    height: 90%;
+    height: 200px;
     background: white;
     border-radius: 10px;
-    top: 5%;
+    top: 20px;
     left: 5%;
     padding: 20px;
     box-sizing: border-box;
-    text-align: center;
-    transform: translateY(100%);
-    transition: transform 1s ease;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    transform: translateY(150px);
+    transition: transform 1.5s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
 }
 
 .letter h2 {
-    margin: 5px 0;
+    margin: 0;
     color: #ff4d88;
 }
 
-.letter p {
+.text {
+    margin-top: 10px;
     font-size: 15px;
     color: #444;
+    min-height: 100px;
+    white-space: pre-wrap;
 }
 
-/* Estado abierto */
+/* Animaciones al abrir */
 .container.open .flap {
     transform: rotateX(180deg);
 }
 
 .container.open .letter {
-    transform: translateY(0);
+    transform: translateY(-60px);
 }
 </style>
 </head>
 
 <body>
+
+<div class="name-bg">Lunita 💖</div>
 
 <div class="container" onclick="openLetter()">
     <div class="envelope">
@@ -107,36 +131,59 @@ body {
             <h2>Para: Lunita &lt;3</h2>
             <h3>14-02-26</h3>
             <hr>
-            <p>
-            Aquí escribes tus sentimientos reales ❤️<br><br>
-            Lunita, desde que llegaste a mi vida todo cambió.
-            Eres mi paz, mi sonrisa favorita y mi lugar seguro.
-            Gracias por existir y por iluminar mis días.
-            Te amo más de lo que las palabras pueden explicar. 💖
-            </p>
+            <div class="text" id="typedText"></div>
         </div>
     </div>
 </div>
 
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b3c6b.mp3?filename=romantic-piano-110624.mp3"></audio>
+
 <script>
+let opened = false;
+
 function openLetter() {
-    document.querySelector('.container').classList.toggle('open');
+    if(opened) return;
+    opened = true;
+
+    document.querySelector('.container').classList.add('open');
+    document.getElementById("music").play();
+    typeWriter();
 }
 
-/* Corazones flotando */
-function createHearts() {
-    const heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "❤";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 15 + 10) + "px";
-    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
-    document.body.appendChild(heart);
+/* Máquina de escribir */
+const text = `Lunita...
 
-    setTimeout(() => heart.remove(), 6000);
+Desde que llegaste a mi vida todo tiene más color.
+Eres mi calma cuando el mundo pesa,
+mi sonrisa favorita,
+y mi pensamiento constante.
+
+Gracias por existir.
+Gracias por elegirme.
+Te amo más de lo que las palabras pueden explicar. 💖`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
 }
 
-setInterval(createHearts, 400);
+/* Crear luces */
+function createSparkles() {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 2000);
+}
+
+setInterval(createSparkles, 200);
 </script>
 
 </body>
