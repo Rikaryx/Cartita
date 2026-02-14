@@ -2,22 +2,24 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Para Lunita ❤️</title>
+<title>Para Lunita 💖</title>
+
 <style>
 body {
     margin: 0;
-    padding: 0;
-    background: linear-gradient(to bottom, #ffb6d9, #ff69b4);
-    font-family: 'Courier New', cursive;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9ecf, #ff69b4, #ff85c1);
     overflow: hidden;
-    text-align: center;
+    font-family: 'Georgia', serif;
 }
 
 /* Corazones flotando */
 .heart {
     position: absolute;
-    color: white;
-    font-size: 20px;
+    color: rgba(255,255,255,0.8);
     animation: float 6s linear infinite;
 }
 
@@ -26,90 +28,115 @@ body {
     100% { transform: translateY(-10vh); opacity: 0; }
 }
 
-/* Carta */
+/* Contenedor del sobre */
+.container {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    cursor: pointer;
+}
+
+/* Parte base del sobre */
 .envelope {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 300px;
-    height: 200px;
-    background: #fff;
+    width: 100%;
+    height: 100%;
+    background: #fff0f5;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Tapa triangular */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffc0cb;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+/* Carta interna */
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: white;
     border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    cursor: pointer;
-    transition: 0.5s;
+    top: 5%;
+    left: 5%;
     padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    transform: translateY(100%);
+    transition: transform 1s ease;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
 }
 
-.closed-text {
-    font-weight: bold;
-    margin-top: 40px;
+.letter h2 {
+    margin: 5px 0;
+    color: #ff4d88;
 }
 
-.opened {
-    height: 350px;
-    width: 400px;
+.letter p {
+    font-size: 15px;
+    color: #444;
 }
 
-.letter-content {
-    display: none;
-    margin-top: 20px;
-    font-size: 16px;
-    color: #333;
+/* Estado abierto */
+.container.open .flap {
+    transform: rotateX(180deg);
 }
 
-.show {
-    display: block;
+.container.open .letter {
+    transform: translateY(0);
 }
 </style>
 </head>
+
 <body>
 
-<div class="envelope" onclick="openLetter()">
-    <div id="frontText" class="closed-text">
-        💌<br><br>
-        De: Ricardo<br>
-        Para: Lunita <3<br><br>
-        14-02-26<br><br>
-        (Haz click para abrir)
-    </div>
-
-    <div id="letter" class="letter-content">
-        <p>
-        Aquí puedes escribir todo lo que sientes por ella ❤️<br><br>
-        Ejemplo:<br>
-        Lunita, desde que llegaste a mi vida todo tiene más luz.
-        Eres mi calma, mi sonrisa favorita y mi lugar seguro.
-        Gracias por existir y por hacer que cada día valga la pena.
-        Te amo más de lo que las palabras pueden explicar. 💖
-        </p>
+<div class="container" onclick="openLetter()">
+    <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            <h2>De: Ricardo</h2>
+            <h2>Para: Lunita &lt;3</h2>
+            <h3>14-02-26</h3>
+            <hr>
+            <p>
+            Aquí escribes tus sentimientos reales ❤️<br><br>
+            Lunita, desde que llegaste a mi vida todo cambió.
+            Eres mi paz, mi sonrisa favorita y mi lugar seguro.
+            Gracias por existir y por iluminar mis días.
+            Te amo más de lo que las palabras pueden explicar. 💖
+            </p>
+        </div>
     </div>
 </div>
 
 <script>
 function openLetter() {
-    document.querySelector('.envelope').classList.toggle('opened');
-    document.getElementById('letter').classList.toggle('show');
-    document.getElementById('frontText').style.display = "none";
+    document.querySelector('.container').classList.toggle('open');
 }
 
-/* Crear corazones */
+/* Corazones flotando */
 function createHearts() {
     const heart = document.createElement("div");
     heart.classList.add("heart");
     heart.innerHTML = "❤";
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.fontSize = (Math.random() * 15 + 10) + "px";
     heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
     document.body.appendChild(heart);
 
-    setTimeout(() => {
-        heart.remove();
-    }, 6000);
+    setTimeout(() => heart.remove(), 6000);
 }
 
-setInterval(createHearts, 300);
+setInterval(createHearts, 400);
 </script>
 
 </body>
