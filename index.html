@@ -79,8 +79,8 @@ body{
 /* 💌 Contenedor */
 .container{
     position:relative;
-    width:650px;
-    height:420px;
+    width:700px;
+    height:450px;
     perspective:1200px;
     cursor:pointer;
     display:none;
@@ -92,9 +92,40 @@ body{
     width:100%;
     height:100%;
     background:#ffe4ec;
-    border-radius:18px;
+    border-radius:20px;
     box-shadow:0 30px 60px rgba(0,0,0,0.4);
     overflow:hidden;
+}
+
+/* Texto frontal */
+.front-text{
+    position:absolute;
+    width:100%;
+    height:100%;
+    font-weight:bold;
+    color:#c2185b;
+    z-index:4;
+    pointer-events:none;
+}
+
+.front-text .left{
+    position:absolute;
+    left:25px;
+    bottom:25px;
+}
+
+.front-text .right{
+    position:absolute;
+    right:25px;
+    bottom:25px;
+    text-align:right;
+}
+
+.front-text .date{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:14px;
 }
 
 /* Laterales */
@@ -131,31 +162,42 @@ body{
 .letter{
     position:absolute;
     width:92%;
-    height:520px;
+    height:600px;
     background:white;
-    border-radius:15px;
+    border-radius:18px;
     top:40px;
     left:4%;
     padding:40px;
     box-sizing:border-box;
-    transform:translateY(260px);
+    transform:translateY(300px);
     transition:transform 1.8s ease, opacity 1s ease;
     box-shadow:0 25px 50px rgba(0,0,0,0.3);
-    overflow:auto;
+    overflow-y:auto;
     opacity:0;
     z-index:1;
 }
 
+/* Scroll bonito */
+.letter::-webkit-scrollbar{
+    width:8px;
+}
+.letter::-webkit-scrollbar-thumb{
+    background:#ff69b4;
+    border-radius:10px;
+}
+
+/* Cuando abre */
+.container.open .flap{
+    transform:rotateX(180deg);
+}
 .container.open .letter{
-    transform:translateY(-200px);
+    transform:translateY(-220px);
     opacity:1;
     z-index:5;
 }
-
-
-.letter h2{
-    margin:0;
-    color:#ff4d88;
+.container.open .front-text{
+    opacity:0;
+    transition:opacity 0.6s ease;
 }
 
 .text{
@@ -165,12 +207,11 @@ body{
     white-space:pre-wrap;
 }
 
-/* Animación abrir */
-.container.open .flap{
-    transform:rotateX(180deg);
-}
-.container.open .letter{
-    transform:translateY(-200px);
+.inside-date{
+    margin-top:40px;
+    text-align:right;
+    font-size:14px;
+    color:#888;
 }
 </style>
 </head>
@@ -185,16 +226,22 @@ body{
 
 <div class="container" id="mainContainer" onclick="openLetter()">
     <div class="envelope">
+
+        <div class="front-text">
+            <div class="left">De: Ricardo</div>
+            <div class="right">Para: Lunita &lt;33</div>
+            <div class="date">14/02/26</div>
+        </div>
+
         <div class="side-left"></div>
         <div class="side-right"></div>
         <div class="flap"></div>
+
         <div class="letter">
-            <h2>De: Ricardo</h2>
-            <h2>Para: Lunita &lt;3</h2>
-            <h3>14-02-26</h3>
-            <hr>
             <div class="text" id="typedText"></div>
+            <div class="inside-date">14/02/26</div>
         </div>
+
     </div>
 </div>
 
