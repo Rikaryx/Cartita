@@ -12,8 +12,40 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    background: radial-gradient(circle at top,#ffc0cb,#ff69b4 70%);
+    background: radial-gradient(circle at top,#ffc0cb,#ff5fa2 70%);
     font-family:'Georgia',serif;
+}
+
+/* 🔐 Pantalla contraseña */
+.lock-screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9ecf,#ff69b4);
+    z-index:10;
+}
+
+.lock-screen input{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    text-align:center;
+    margin-top:10px;
+}
+
+.lock-screen button{
+    margin-top:10px;
+    padding:8px 20px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    cursor:pointer;
+    font-weight:bold;
 }
 
 /* ✨ Luces */
@@ -26,15 +58,15 @@ body{
     animation:twinkle 2s infinite alternate;
 }
 @keyframes twinkle{
-    from{opacity:0.2;transform:scale(1);}
+    from{opacity:0.3;}
     to{opacity:1;transform:scale(1.8);}
 }
 
-/* 🌹 Pétalos */
+/* 🌸 Pétalos */
 .petal{
     position:absolute;
     top:-20px;
-    font-size:20px;
+    font-size:22px;
     animation:fall linear forwards;
 }
 @keyframes fall{
@@ -47,41 +79,43 @@ body{
 /* 💌 Contenedor */
 .container{
     position:relative;
-    width:520px;
-    height:340px;
+    width:650px;
+    height:420px;
     perspective:1200px;
     cursor:pointer;
+    display:none;
 }
 
-/* Base del sobre */
+/* Sobre */
 .envelope{
     position:absolute;
     width:100%;
     height:100%;
     background:#ffe4ec;
-    border-radius:15px;
-    box-shadow:0 25px 50px rgba(0,0,0,0.4);
+    border-radius:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.4);
     overflow:hidden;
 }
 
-/* Dobleces laterales */
-.envelope:before,
-.envelope:after{
-    content:"";
+/* Laterales */
+.side-left,
+.side-right{
     position:absolute;
     top:0;
     width:50%;
     height:100%;
     background:#ffc0cb;
+}
+
+.side-left{
     clip-path:polygon(0 0,100% 50%,0 100%);
 }
-
-.envelope:after{
+.side-right{
     right:0;
-    transform:scaleX(-1);
+    clip-path:polygon(100% 0,0 50%,100% 100%);
 }
 
-/* Tapa superior */
+/* Tapa */
 .flap{
     position:absolute;
     width:100%;
@@ -96,17 +130,17 @@ body{
 /* Carta */
 .letter{
     position:absolute;
-    width:90%;
-    height:420px;
+    width:92%;
+    height:520px;
     background:white;
-    border-radius:12px;
+    border-radius:15px;
     top:40px;
-    left:5%;
-    padding:30px;
+    left:4%;
+    padding:40px;
     box-sizing:border-box;
-    transform:translateY(220px);
-    transition:transform 1.5s ease;
-    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    transform:translateY(260px);
+    transition:transform 1.8s ease;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
     overflow:auto;
 }
 
@@ -116,8 +150,8 @@ body{
 }
 
 .text{
-    margin-top:15px;
-    font-size:17px;
+    margin-top:20px;
+    font-size:18px;
     color:#444;
     white-space:pre-wrap;
 }
@@ -127,15 +161,23 @@ body{
     transform:rotateX(180deg);
 }
 .container.open .letter{
-    transform:translateY(-140px);
+    transform:translateY(-200px);
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" onclick="openLetter()">
+<div class="lock-screen" id="lockScreen">
+    <h2>🔐 Ingresa la contraseña</h2>
+    <input type="password" id="password" placeholder="•••••">
+    <button onclick="checkPassword()">Entrar</button>
+</div>
+
+<div class="container" id="mainContainer" onclick="openLetter()">
     <div class="envelope">
+        <div class="side-left"></div>
+        <div class="side-right"></div>
         <div class="flap"></div>
         <div class="letter">
             <h2>De: Ricardo</h2>
@@ -152,6 +194,18 @@ body{
 <script>
 let opened=false;
 
+/* 🔐 Contraseña */
+function checkPassword(){
+    const pass=document.getElementById("password").value;
+    if(pass==="23-01"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("mainContainer").style.display="block";
+    } else {
+        alert("Contraseña incorrecta 💔");
+    }
+}
+
+/* 💌 Abrir solo una vez */
 function openLetter(){
     if(opened) return;
     opened=true;
@@ -177,7 +231,7 @@ function typeWriter(){
     if(i<text.length){
         document.getElementById("typedText").innerHTML+=text.charAt(i);
         i++;
-        setTimeout(typeWriter,30);
+        setTimeout(typeWriter,28);
     }
 }
 
@@ -192,7 +246,7 @@ function createSparkle(){
 }
 setInterval(createSparkle,200);
 
-/* 🌹 Pétalos */
+/* 🌸 Pétalos */
 function createPetal(){
     const p=document.createElement("div");
     p.classList.add("petal");
@@ -202,7 +256,7 @@ function createPetal(){
     document.body.appendChild(p);
     setTimeout(()=>p.remove(),7000);
 }
-setInterval(createPetal,500);
+setInterval(createPetal,600);
 </script>
 
 </body>
