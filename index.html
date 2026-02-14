@@ -5,123 +5,134 @@
 <title>Para Lunita 💖</title>
 
 <style>
-body {
-    margin: 0;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: radial-gradient(circle at top, #ffc0cb, #ff69b4 70%);
-    font-family: 'Georgia', serif;
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top,#ffc0cb,#ff69b4 70%);
+    font-family:'Georgia',serif;
 }
 
-/* Luces brillando */
-.sparkle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: white;
-    border-radius: 50%;
-    opacity: 0.8;
-    animation: twinkle 2s infinite alternate;
+/* ✨ Luces */
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.2;transform:scale(1);}
+    to{opacity:1;transform:scale(1.8);}
 }
 
-@keyframes twinkle {
-    from { opacity: 0.2; transform: scale(1); }
-    to { opacity: 1; transform: scale(1.8); }
+/* 🌹 Pétalos */
+.petal{
+    position:absolute;
+    top:-20px;
+    font-size:20px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
 }
 
-/* Nombre flotando */
-.name-bg {
-    position: absolute;
-    font-size: 60px;
-    color: rgba(255,255,255,0.15);
-    font-weight: bold;
-    animation: floatName 6s ease-in-out infinite;
+/* 💌 Contenedor */
+.container{
+    position:relative;
+    width:520px;
+    height:340px;
+    perspective:1200px;
+    cursor:pointer;
 }
 
-@keyframes floatName {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+/* Base del sobre */
+.envelope{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ffe4ec;
+    border-radius:15px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.4);
+    overflow:hidden;
 }
 
-/* Contenedor */
-.container {
-    position: relative;
-    width: 380px;
-    height: 250px;
-    perspective: 1000px;
-    cursor: pointer;
+/* Dobleces laterales */
+.envelope:before,
+.envelope:after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:50%;
+    height:100%;
+    background:#ffc0cb;
+    clip-path:polygon(0 0,100% 50%,0 100%);
 }
 
-/* Sobre base */
-.envelope {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: #fff0f5;
-    border-radius: 12px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    overflow: hidden;
+.envelope:after{
+    right:0;
+    transform:scaleX(-1);
 }
 
-/* Tapa */
-.flap {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: #ffc0cb;
-    clip-path: polygon(0 0, 50% 60%, 100% 0);
-    transform-origin: top;
-    transition: transform 1s ease;
-    z-index: 2;
+/* Tapa superior */
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ffb6d9;
+    clip-path:polygon(0 0,50% 55%,100% 0);
+    transform-origin:top;
+    transition:transform 1.2s ease;
+    z-index:3;
 }
 
 /* Carta */
-.letter {
-    position: absolute;
-    width: 90%;
-    height: 200px;
-    background: white;
-    border-radius: 10px;
-    top: 20px;
-    left: 5%;
-    padding: 20px;
-    box-sizing: border-box;
-    transform: translateY(150px);
-    transition: transform 1.5s ease;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    overflow: hidden;
+.letter{
+    position:absolute;
+    width:90%;
+    height:420px;
+    background:white;
+    border-radius:12px;
+    top:40px;
+    left:5%;
+    padding:30px;
+    box-sizing:border-box;
+    transform:translateY(220px);
+    transition:transform 1.5s ease;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    overflow:auto;
 }
 
-.letter h2 {
-    margin: 0;
-    color: #ff4d88;
+.letter h2{
+    margin:0;
+    color:#ff4d88;
 }
 
-.text {
-    margin-top: 10px;
-    font-size: 15px;
-    color: #444;
-    min-height: 100px;
-    white-space: pre-wrap;
+.text{
+    margin-top:15px;
+    font-size:17px;
+    color:#444;
+    white-space:pre-wrap;
 }
 
-/* Animaciones al abrir */
-.container.open .flap {
-    transform: rotateX(180deg);
+/* Animación abrir */
+.container.open .flap{
+    transform:rotateX(180deg);
 }
-
-.container.open .letter {
-    transform: translateY(-60px);
+.container.open .letter{
+    transform:translateY(-140px);
 }
 </style>
 </head>
 
 <body>
-
-<div class="name-bg">Lunita 💖</div>
 
 <div class="container" onclick="openLetter()">
     <div class="envelope">
@@ -139,19 +150,18 @@ body {
 <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b3c6b.mp3?filename=romantic-piano-110624.mp3"></audio>
 
 <script>
-let opened = false;
+let opened=false;
 
-function openLetter() {
+function openLetter(){
     if(opened) return;
-    opened = true;
-
+    opened=true;
     document.querySelector('.container').classList.add('open');
     document.getElementById("music").play();
     typeWriter();
 }
 
-/* Máquina de escribir */
-const text = `Lunita...
+/* ⌨️ Máquina de escribir */
+const text=`Lunita...
 
 Desde que llegaste a mi vida todo tiene más color.
 Eres mi calma cuando el mundo pesa,
@@ -162,28 +172,37 @@ Gracias por existir.
 Gracias por elegirme.
 Te amo más de lo que las palabras pueden explicar. 💖`;
 
-let i = 0;
-
-function typeWriter() {
-    if (i < text.length) {
-        document.getElementById("typedText").innerHTML += text.charAt(i);
+let i=0;
+function typeWriter(){
+    if(i<text.length){
+        document.getElementById("typedText").innerHTML+=text.charAt(i);
         i++;
-        setTimeout(typeWriter, 35);
+        setTimeout(typeWriter,30);
     }
 }
 
-/* Crear luces */
-function createSparkles() {
-    const sparkle = document.createElement("div");
-    sparkle.classList.add("sparkle");
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
-    document.body.appendChild(sparkle);
-
-    setTimeout(() => sparkle.remove(), 2000);
+/* ✨ Luces */
+function createSparkle(){
+    const s=document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
 }
+setInterval(createSparkle,200);
 
-setInterval(createSparkles, 200);
+/* 🌹 Pétalos */
+function createPetal(){
+    const p=document.createElement("div");
+    p.classList.add("petal");
+    p.innerHTML="🌸";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),7000);
+}
+setInterval(createPetal,500);
 </script>
 
 </body>
