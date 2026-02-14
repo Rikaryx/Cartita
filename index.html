@@ -1,1 +1,116 @@
-<h1>Github Pages test<h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Lunita ❤️</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ffb6d9, #ff69b4);
+    font-family: 'Courier New', cursive;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Corazones flotando */
+.heart {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Carta */
+.envelope {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 200px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: 0.5s;
+    padding: 20px;
+}
+
+.closed-text {
+    font-weight: bold;
+    margin-top: 40px;
+}
+
+.opened {
+    height: 350px;
+    width: 400px;
+}
+
+.letter-content {
+    display: none;
+    margin-top: 20px;
+    font-size: 16px;
+    color: #333;
+}
+
+.show {
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" onclick="openLetter()">
+    <div id="frontText" class="closed-text">
+        💌<br><br>
+        De: Ricardo<br>
+        Para: Lunita <3<br><br>
+        14-02-26<br><br>
+        (Haz click para abrir)
+    </div>
+
+    <div id="letter" class="letter-content">
+        <p>
+        Aquí puedes escribir todo lo que sientes por ella ❤️<br><br>
+        Ejemplo:<br>
+        Lunita, desde que llegaste a mi vida todo tiene más luz.
+        Eres mi calma, mi sonrisa favorita y mi lugar seguro.
+        Gracias por existir y por hacer que cada día valga la pena.
+        Te amo más de lo que las palabras pueden explicar. 💖
+        </p>
+    </div>
+</div>
+
+<script>
+function openLetter() {
+    document.querySelector('.envelope').classList.toggle('opened');
+    document.getElementById('letter').classList.toggle('show');
+    document.getElementById('frontText').style.display = "none";
+}
+
+/* Crear corazones */
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHearts, 300);
+</script>
+
+</body>
+</html>
