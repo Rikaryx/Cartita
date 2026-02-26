@@ -16,7 +16,7 @@ body{
     font-family:'Georgia',serif;
 }
 
-/* 🌙 Overlay oscuro */
+/* pa k se ponga oscuro el fondo waton */
 .overlay{
     position:fixed;
     inset:0;
@@ -30,7 +30,7 @@ body{
     background:rgba(0,0,0,0.5);
 }
 
-/* 🔐 Pantalla contraseña */
+/* Contra de la pag */
 .lock-screen{
     position:absolute;
     width:100%;
@@ -62,7 +62,7 @@ body{
     font-weight:bold;
 }
 
-/* 💌 Contenedor */
+/* Carta dimensiones delawa */
 .container{
     position:relative;
     width:750px;
@@ -133,7 +133,7 @@ body{
     clip-path:polygon(100% 0,0 50%,100% 100%);
 }
 
-/* Tapa */
+/* Tapita */
 .flap{
     position:absolute;
     width:100%;
@@ -179,7 +179,7 @@ body{
     transition:opacity 0.6s ease;
 }
 
-/* Scroll bonito */
+/* Scroll */
 .letter::-webkit-scrollbar{
     width:8px;
 }
@@ -188,7 +188,7 @@ body{
     border-radius:10px;
 }
 
-/* 🌸 Pétalos */
+/* 🌸  */
 .petal{
     position:fixed;
     top:-30px;
@@ -274,7 +274,7 @@ body{
 let opened=false;
 let petalInterval;
 
-/* 🔐 Contraseña */
+/* Contraseña */
 function checkPassword(){
     const pass=document.getElementById("password").value;
     if(pass==="23-01"){
@@ -285,7 +285,7 @@ function checkPassword(){
     }
 }
 
-/* 💌 Abrir solo una vez */
+/* pa k se abra una pura ve noma */
 function openLetter(){
     if(opened) return;
     opened=true;
@@ -298,11 +298,11 @@ function openLetter(){
 
     typeWriter();
 
-    // 🌸 Empiezan pétalos al abrir
+    // Petalos al abrir waton
     petalInterval=setInterval(createPetal,1200);
 }
 
-/* 🌸 Crear pétalos suaves */
+/* k caigan suave waton */
 function createPetal(){
     const petal=document.createElement("div");
     petal.classList.add("petal");
@@ -314,7 +314,7 @@ function createPetal(){
     setTimeout(()=>petal.remove(),10000);
 }
 
-/* ⌨️ Máquina de escribir */
+/* maquina de escribir el efecto y el testamento waton */
 const text=`Lunita preciosa...
 
 Desde que llegaste a mi vida eres mi calma cuando el mundo pesa
