@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Para Mi Lunita 🤍</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
 
 <style>
 :root {
     color-scheme: light;
     --ink: #49273a;
     --rose: #92234f;
-    --paper: #fff9f4;
+    --paper: #fdf5e7;
     --shadow: 0 28px 70px rgba(86, 35, 58, .19), 0 5px 16px rgba(86, 35, 58, .09);
 }
 
@@ -132,6 +133,7 @@ body {
     height: clamp(19rem, 67vh, 34rem);
     height: clamp(19rem, 67svh, 34rem);
     perspective: 1200px;
+    transition: height .55s cubic-bezier(.22, 1, .36, 1) .5s;
     cursor: pointer;
     display: none;
     z-index: 3;
@@ -255,36 +257,40 @@ body {
     background: linear-gradient(160deg, #ffe8ec, #efb1c6 75%);
     clip-path: polygon(0 0, 50% 55%, 100% 0);
     transform-origin: top;
-    transition: transform 1.2s ease;
+    transition: transform .5s ease-in-out;
     z-index: 3;
 }
 
 .letter {
     position: absolute;
     inset-inline: clamp(.5rem, 4%, 1.85rem);
-    top: 26%;
+    top: clamp(.9rem, 5%, 2rem);
     max-height: calc(100% - 2 * clamp(.9rem, 5%, 2rem));
-    padding: clamp(1.05rem, 5vw, 2.55rem);
+    padding: clamp(1.12rem, 5.7vw, 3rem);
     border: 1px solid #ebc7cf;
     border-radius: clamp(.65rem, 2vw, 1rem);
-    background: linear-gradient(150deg, #fffdf9, var(--paper));
+    background: linear-gradient(150deg, #fffdf8, var(--paper));
     box-shadow: 0 12px 32px rgba(88, 29, 54, .21);
     overflow-y: auto;
     overflow-wrap: anywhere;
     scrollbar-width: thin;
     scrollbar-color: #ba6a86 #ffedf0;
     opacity: 0;
+    visibility: hidden;
+    transform: translateY(clamp(3rem, 18vh, 8rem));
     z-index: 1;
-    transition: top 1.5s ease, opacity 1.5s ease;
+    transition: transform .7s cubic-bezier(.22, 1, .36, 1) .5s,
+        opacity .4s ease .5s;
 }
 
 .letter h2 {
     margin-bottom: .85rem;
     padding-bottom: .85rem;
     border-bottom: 1px solid #edd3d9;
-    font-size: clamp(1.55rem, 4vw, 2.2rem);
-    font-weight: 400;
-    line-height: 1.15;
+    font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
+    font-size: clamp(1.85rem, 6vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.1;
 }
 
 .container.open {
@@ -296,8 +302,9 @@ body {
 }
 
 .container.open .letter {
-    top: clamp(.9rem, 5%, 2rem);
     opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
     z-index: 5;
 }
 
@@ -339,6 +346,25 @@ body {
     color: #7c5163;
     font-size: .82rem;
     letter-spacing: .08em;
+}
+@media (max-width: 600px) {
+    .container {
+        height: clamp(10rem, 61vw, 20rem);
+    }
+
+    .container.open {
+        height: clamp(19rem, 76vh, 34rem);
+        height: clamp(19rem, 76svh, 34rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .container,
+    .flap,
+    .front-text,
+    .letter {
+        transition: none;
+    }
 }
 </style>
 </head>
