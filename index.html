@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Para Mi Lunita 🤍</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,500;0,600;1,500&amp;display=swap">
 
 <style>
 :root {
@@ -928,6 +928,500 @@ body {
 .memory-dialog figcaption {
     margin-top: .65rem;
 }
+:root {
+    --ink: #46293d;
+    --rose: #9a315d;
+    --paper: #fff8ee;
+    --display-font: Fraunces, Georgia, serif;
+    --interface-font: "DM Sans", system-ui, sans-serif;
+    --emoji-font: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    --shadow: 0 34px 90px #62375628, 0 5px 18px #62375614;
+}
+
+body {
+    padding: clamp(.7rem, 3vw, 2rem);
+    background:
+        radial-gradient(ellipse at 12% 12%, #fdf2dd 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 14%, #dedcff 0%, transparent 51%),
+        radial-gradient(ellipse at 9% 90%, #edb6cf 0%, transparent 55%),
+        linear-gradient(145deg, #f8dce8, #f1d6e8 58%, #d8dfff);
+    font-family: var(--interface-font);
+}
+
+.emoji {
+    font-family: var(--emoji-font);
+    font-style: normal;
+}
+
+.lock-screen {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.lock-screen::before {
+    content: none;
+}
+
+.lock-card {
+    display: grid;
+    justify-items: center;
+    gap: .78rem;
+    width: min(100%, 25rem);
+    padding: clamp(1.5rem, 6vw, 2.7rem);
+    border: 1px solid #ffffffdb;
+    border-radius: 1.75rem;
+    background: linear-gradient(155deg, #fffaf3f5, #fce5eef2 65%, #ebe7fff5);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.lock-icon {
+    display: grid;
+    place-items: center;
+    width: 3.35rem;
+    aspect-ratio: 1;
+    border: 1px solid #ffffffd9;
+    border-radius: 1.15rem;
+    background: #f3dce9;
+    font-size: 1.55rem;
+}
+
+.lock-card h1 {
+    margin: 0 0 .45rem;
+    font: 500 clamp(2rem, 8vw, 3rem) / 1.05 var(--display-font);
+    letter-spacing: -.045em;
+}
+
+.lock-card label {
+    justify-self: start;
+    width: min(100%, 16rem);
+    margin-inline: auto;
+    color: #71465f;
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.lock-screen input,
+.lock-screen button {
+    width: min(100%, 16rem);
+    min-height: 3.12rem;
+    font-family: var(--interface-font);
+}
+
+.lock-screen button {
+    margin: .05rem 0 0;
+    background: linear-gradient(110deg, #9e4168, #63477f);
+}
+
+.lock-screen button:hover {
+    background: #793754;
+}
+
+.home {
+    width: min(100%, 61rem);
+    padding: clamp(.85rem, 3.4vw, 2rem);
+    border-color: #fff9f5;
+    border-radius: clamp(1.15rem, 4vw, 2rem);
+    background: #fff8f1de;
+    text-align: left;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(.6rem, 4vw, 3rem);
+    padding: clamp(.95rem, 4.5vw, 3rem);
+    overflow: hidden;
+    border-radius: clamp(.85rem, 3vw, 1.45rem);
+    background:
+        radial-gradient(ellipse at 3% 3%, #fff3de, transparent 57%),
+        linear-gradient(128deg, #f8e2e6, #f4d7e6 61%, #e1e0fa);
+}
+
+.home h1 {
+    max-width: 9ch;
+    font: 500 clamp(2.5rem, 7.5vw, 6rem) / .94 var(--display-font);
+    letter-spacing: -.065em;
+}
+
+.home h1 em {
+    font-weight: 500;
+    color: #953b65;
+}
+
+.home-heart {
+    display: block;
+    margin-top: .7rem;
+    font-size: clamp(1rem, 3vw, 1.65rem);
+}
+
+.home-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 20rem;
+    aspect-ratio: 5 / 6;
+    border: clamp(.27rem, 1vw, .55rem) solid #fffaf3;
+    border-radius: .85rem;
+    object-fit: cover;
+    object-position: 52% 57%;
+    transform: rotate(3deg);
+    box-shadow: 0 16px 36px #59324a40;
+}
+
+.home-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.55rem, 2vw, 1rem);
+    margin-top: clamp(.7rem, 2.5vw, 1.25rem);
+}
+
+.home-options button,
+.home-options .album-option {
+    grid-column: auto;
+    grid-auto-flow: row;
+    justify-items: start;
+    justify-content: stretch;
+    gap: .62rem;
+    min-height: 7.3rem;
+    padding: .82rem .9rem;
+    border-radius: .9rem;
+    font-size: .98rem;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.home-options button {
+    background: linear-gradient(145deg, #fff8ef, #f8e1e8);
+}
+
+.home-options .sky-option {
+    background: radial-gradient(ellipse at 72% 3%, #57416f, #29233f);
+}
+
+.home-options .album-option {
+    border-color: #c9bfec;
+    background: linear-gradient(140deg, #faf0fa, #e9e5ff);
+    color: #493866;
+}
+
+.home-icon {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    aspect-ratio: 1;
+    border-radius: .75rem;
+    background: #ffffff68;
+    font-size: 1.23rem;
+}
+
+.sky-option .home-icon {
+    background: #e9caff26;
+}
+
+.letter,
+.front-text {
+    font-family: Georgia, serif;
+}
+
+.envelope {
+    border: 1px solid #fff9f4b0;
+    background: #f1becf;
+    box-shadow: 0 32px 72px #63294f48, 0 6px 18px #63294f24;
+}
+
+.flap {
+    background: linear-gradient(145deg, #fff0ed, #e7a2c2 81%);
+}
+
+.front-text::before {
+    background: radial-gradient(circle at 27% 19%, #bc799e, #853b65 74%);
+}
+
+.letter {
+    background: linear-gradient(145deg, #fffdf7, #fff3e3);
+}
+
+.experience .back-button {
+    border: 1px solid #ffffff80;
+    box-shadow: 0 3px 10px #361c4311;
+    font-family: var(--interface-font);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.letter-view {
+    position: relative;
+    z-index: 3;
+}
+
+.letter-view .back-button {
+    background: #fff7ef;
+}
+
+.album {
+    width: min(100%, 59rem);
+    border-radius: clamp(1.15rem, 4vw, 2rem);
+    background: #fff7ec;
+}
+
+.album-header {
+    padding: 1rem clamp(1rem, 5vw, 3.15rem) 0;
+    background:
+        radial-gradient(ellipse at 92% 36%, #725983 0%, transparent 52%),
+        radial-gradient(ellipse at 2% 100%, #8a4e6a 0%, transparent 76%),
+        linear-gradient(130deg, #36233c, #2c2549);
+}
+
+.album-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    grid-template-areas: "moon photo" "heading photo" "description photo";
+    align-content: center;
+    align-items: center;
+    gap: .15rem clamp(.85rem, 4.5vw, 3.5rem);
+    padding: clamp(.85rem, 3vw, 1.5rem) 0 clamp(1.3rem, 5vw, 3rem);
+    text-align: left;
+}
+
+.album-moon {
+    grid-area: moon;
+    align-self: end;
+    color: #ffe0aa;
+    font-size: 1.65rem;
+}
+
+.album-cover h1 {
+    grid-area: heading;
+    font: 500 clamp(2.1rem, 6.3vw, 4.85rem) / .99 var(--display-font);
+    letter-spacing: -.058em;
+}
+
+.album-cover p {
+    grid-area: description;
+    align-self: start;
+    margin-top: .38rem;
+    color: #f4dce7;
+}
+
+.album-cover #albumCoverPhoto {
+    grid-area: photo;
+    width: 100%;
+    max-width: 17rem;
+    margin: .25rem auto 0;
+    transform: rotate(3deg);
+}
+
+.album-cover #albumCoverPhoto img {
+    aspect-ratio: 4 / 5;
+}
+
+.album-page h2 {
+    font: 500 clamp(1.45rem, 3.2vw, 2.3rem) / 1.1 var(--display-font);
+    letter-spacing: -.035em;
+}
+
+.album-pages {
+    grid-template-areas: "together food" "hands duo";
+    align-items: start;
+    padding: clamp(.75rem, 3.25vw, 1.9rem);
+}
+
+.album-page-together { grid-area: together; }
+.album-page-food { grid-area: food; }
+.album-hands { grid-area: hands; }
+.album-page-duo { grid-area: duo; }
+
+.album-page {
+    padding: clamp(.85rem, 3.5vw, 1.6rem);
+    border-radius: 1.1rem;
+}
+
+.album-page-together {
+    background: linear-gradient(145deg, #fff3ef, #f9e6ed);
+}
+
+.album-page-food {
+    background: linear-gradient(145deg, #fff9ed, #f8eddf);
+}
+
+.album-hands {
+    background: linear-gradient(145deg, #fbedf3, #f2edff);
+}
+
+.album-page-duo {
+    background: radial-gradient(ellipse at top right, #735773, #342945 73%);
+}
+
+.experience .memory-photo {
+    border-color: #fff9f1;
+    border-radius: .55rem;
+    box-shadow: 0 5px 10px #5d365021;
+    font: 600 clamp(.77rem, 2.15vw, .92rem) / 1.3 var(--interface-font);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.experience .memory-photo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px #5d365036;
+}
+
+.experience #albumCoverPhoto:hover {
+    transform: rotate(0);
+}
+
+.album-page-food .memory-photo:last-child {
+    grid-column: 1 / -1;
+}
+
+.album-page-food .memory-photo:last-child img {
+    aspect-ratio: 2 / 1;
+}
+
+.album-song {
+    margin-top: .1rem;
+    padding: .82rem 1.05rem;
+    border-color: #e2c8e8;
+}
+
+.sky {
+    width: min(100%, 40rem);
+    border-color: #997ca2;
+    border-radius: clamp(1.15rem, 4vw, 2rem);
+    background:
+        radial-gradient(ellipse at 12% 100%, #4b325e, transparent 56%),
+        radial-gradient(ellipse at 90% 0, #534475, transparent 48%),
+        #211935;
+}
+
+.sky-header h1 {
+    font: 500 clamp(2rem, 7vw, 3.75rem) / 1.03 var(--display-font);
+    letter-spacing: -.045em;
+}
+
+.sky-header p {
+    padding: 0 .45rem;
+}
+
+.sky-field {
+    width: min(calc(100% - 1rem), 30rem);
+    margin-inline: auto;
+}
+
+.sky-star {
+    border-color: #f4dcff7d;
+    background: #38274fe8;
+}
+
+.sky-star[aria-pressed="true"] {
+    background: #735674;
+    box-shadow: 0 0 21px #ffcd8c96, 0 0 48px #f791e452;
+}
+
+.sky-footer {
+    min-height: 9rem;
+}
+
+.sky-dedication {
+    font-size: 2.05rem;
+}
+
+.memory-dialog {
+    width: min(calc(100% - 1.25rem), 45rem);
+    border: 1px solid #fffbef;
+    border-radius: 1.15rem;
+    background: linear-gradient(135deg, #fff9ee, #f8e7f0);
+    box-shadow: var(--shadow);
+}
+
+.memory-dialog::backdrop {
+    background: #27172be3;
+    backdrop-filter: blur(5px);
+}
+
+.memory-dialog img {
+    max-height: min(64vh, 39rem);
+}
+
+.memory-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+}
+
+.memory-toolbar output {
+    color: #71536b;
+    font-size: .86rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.memory-dialog button {
+    min-width: 2.75rem;
+    font-size: .85rem;
+}
+
+@media (max-width: 600px) {
+    .home-hero {
+        grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+    }
+
+    .home-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-options button,
+    .home-options .album-option {
+        grid-auto-flow: column;
+        justify-content: start;
+        align-items: center;
+        min-height: 3.65rem;
+        padding: .6rem .85rem;
+    }
+}
+
+@media (max-width: 540px) {
+    .album-pages {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "together" "food" "hands" "duo";
+    }
+
+    .album-cover p {
+        font-size: .79rem;
+    }
+
+    .album-cover #albumCoverPhoto {
+        max-width: 8rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .experience:not([hidden]) {
+        animation: experience-enter .34s ease both;
+    }
+
+    @keyframes experience-enter {
+        from { opacity: 0; translate: 0 6px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experience .memory-photo {
+        transition: none;
+    }
+
+    .home-options button:hover,
+    .experience .memory-photo:hover {
+        transform: none;
+    }
+}
+
+.experience :is(h1, h2)[tabindex="-1"]:focus {
+    outline: none;
+}
 </style>
 </head>
 
@@ -936,24 +1430,34 @@ body {
 <div class="overlay" id="overlay"></div>
 
 <div class="lock-screen" id="lockScreen">
-    <h2>🔐 </h2>
-    <input type="password" id="password" placeholder="•••••">
-    <button onclick="checkPassword()">Entrar</button>
+    <form class="lock-card" onsubmit="checkPassword(); return false;">
+        <span class="lock-icon emoji" aria-hidden="true">🔐</span>
+        <h1>Para mi Lunita <span class="emoji" aria-hidden="true">🤍</span></h1>
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="•••••" required>
+        <button type="submit">Entrar</button>
+    </form>
 </div>
 
 <main class="experience home" id="homeView" aria-labelledby="homeHeading" hidden>
-    <h1 id="homeHeading" tabindex="-1">Para mi Lunita 🤍</h1>
+    <div class="home-hero">
+        <h1 id="homeHeading" tabindex="-1">Para mi <em>Lunita</em>
+            <span class="home-heart emoji" aria-hidden="true">🤍</span>
+        </h1>
+        <img class="home-photo" src="fotos/abrazo-en-el-espejo.webp" alt="Un abrazo frente al espejo"
+            width="960" height="1280" loading="lazy" decoding="async">
+    </div>
     <div class="home-options">
         <button id="showLetter" type="button">
-            <span class="home-icon" aria-hidden="true">✉</span>
+            <span class="home-icon emoji" aria-hidden="true">💌</span>
             La cartita
         </button>
         <button class="sky-option" id="showSky" type="button">
-            <span class="home-icon" aria-hidden="true">✦</span>
+            <span class="home-icon emoji" aria-hidden="true">🌙</span>
             Un cielo para ti
         </button>
         <button class="album-option" id="showAlbum" type="button">
-            <span class="home-icon" aria-hidden="true">♡</span>
+            <span class="home-icon emoji" aria-hidden="true">📸</span>
             Nuestros recuerdos
         </button>
     </div>
@@ -963,7 +1467,7 @@ body {
     <header class="album-header">
         <button class="back-button" type="button" data-back>← Volver al inicio</button>
         <div class="album-cover">
-            <span class="album-moon" aria-hidden="true">☾</span>
+            <span class="album-moon emoji" aria-hidden="true">🤍</span>
             <h1 id="albumHeading" tabindex="-1">Nuestros recuerdos</h1>
             <p>De los abrazos a las comiditas y las partidas juntos.</p>
             <button class="memory-photo" type="button" id="albumCoverPhoto">
@@ -996,23 +1500,6 @@ body {
             </div>
         </section>
 
-        <section class="album-page album-hands" aria-labelledby="handsHeading">
-            <h2 id="handsHeading">Nuestras huellas</h2>
-            <p>Nuestro lienzo de recuerdo</p>
-            <div class="album-prints">
-                <button type="button" class="album-print album-print-pink" aria-pressed="false">
-                    <span aria-hidden="true">✋︎</span> Rosa - Tu
-                </button>
-                <button type="button" class="album-print album-print-dark" aria-pressed="false">
-                    <span aria-hidden="true">✋︎</span> Negro - Yo
-                </button>
-            </div>
-            <p id="albumPrintMessage" class="album-print-message" role="status"></p>
-            <button class="memory-photo" type="button" id="albumPrintPhoto" aria-label="Ver nuestro lienzo de recuerdo" hidden>
-                <img src="fotos/huellas-de-pintura.webp" alt="" loading="lazy" decoding="async">
-            </button>
-        </section>
-
         <section class="album-page album-page-food" aria-labelledby="foodHeading">
             <h2 id="foodHeading">Bajonsitos juntos</h2>
             <div class="memory-grid">
@@ -1025,8 +1512,32 @@ body {
                 <button class="memory-photo" type="button" aria-label="La comida en cajitas">
                     <img src="fotos/comida-en-cajitas.webp" alt="" loading="lazy">
                 </button>
+                <button class="memory-photo" type="button" aria-label="Otra juntada con snacks">
+                    <img src="IMG-20261018-WA0039.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button class="memory-photo" type="button" aria-label="Las bebidas para el bajón">
+                    <img src="IMG-20261107-WA0002.jpg" alt="" loading="lazy" decoding="async">
+                </button>
             </div>
         </section>
+
+        <section class="album-page album-hands" aria-labelledby="handsHeading">
+            <h2 id="handsHeading">Nuestras huellas</h2>
+            <p>Nuestro lienzo de recuerdo</p>
+            <div class="album-prints">
+                <button type="button" class="album-print album-print-pink" aria-pressed="false">
+                    <span class="emoji" aria-hidden="true">🩷</span> Rosa - Tu
+                </button>
+                <button type="button" class="album-print album-print-dark" aria-pressed="false">
+                    <span class="emoji" aria-hidden="true">🖤</span> Negro - Yo
+                </button>
+            </div>
+            <p id="albumPrintMessage" class="album-print-message" role="status"></p>
+            <button class="memory-photo" type="button" id="albumPrintPhoto" aria-label="Ver nuestro lienzo de recuerdo" hidden>
+                <img src="fotos/huellas-de-pintura.webp" alt="" loading="lazy" decoding="async">
+            </button>
+        </section>
+
 
         <section class="album-page album-page-duo" aria-labelledby="duoHeading">
             <h2 id="duoHeading" tabindex="-1">Nuestro dúo</h2>
@@ -1109,7 +1620,10 @@ body {
 </section>
 
 <dialog class="memory-dialog" id="memoryDialog" aria-label="Foto del álbum">
-    <form method="dialog">
+    <form class="memory-toolbar" method="dialog">
+        <button type="button" data-photo-step="-1" aria-label="Foto anterior">←</button>
+        <output aria-label="Posición en el álbum"></output>
+        <button type="button" data-photo-step="1" aria-label="Foto siguiente">→</button>
         <button type="submit" autofocus>Cerrar foto</button>
     </form>
     <figure>
@@ -1123,14 +1637,41 @@ const memoryDialog = document.getElementById("memoryDialog");
 const memoryImage = memoryDialog.querySelector("img");
 const memoryCaption = memoryDialog.querySelector("figcaption");
 
+const memoryPosition = memoryDialog.querySelector("output");
+let currentMemoryPhoto;
+
+function visibleMemoryPhotos() {
+    return Array.from(document.querySelectorAll(".memory-photo:not([hidden])"));
+}
+
 function openMemoryPhoto(photo) {
+    currentMemoryPhoto = photo;
+    const photos = visibleMemoryPhotos();
+    memoryPosition.textContent = (photos.indexOf(photo) + 1) + " / " + photos.length;
     memoryImage.src = photo.querySelector("img").src;
     const caption = photo.querySelector("span")?.textContent ?? "";
     memoryCaption.textContent = caption;
     memoryCaption.hidden = !caption;
     memoryDialog.setAttribute("aria-label", photo.getAttribute("aria-label") ?? caption);
-    memoryDialog.showModal();
+    if (!memoryDialog.open) memoryDialog.showModal();
 }
+
+function stepMemoryPhoto(direction) {
+    const photos = visibleMemoryPhotos();
+    const index = photos.indexOf(currentMemoryPhoto);
+    openMemoryPhoto(photos[(index + direction + photos.length) % photos.length]);
+}
+
+for (const control of memoryDialog.querySelectorAll("[data-photo-step]")) {
+    control.addEventListener("click", () => stepMemoryPhoto(Number(control.dataset.photoStep)));
+}
+
+memoryDialog.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        stepMemoryPhoto(event.key === "ArrowLeft" ? -1 : 1);
+    }
+});
 
 for (const photo of document.querySelectorAll(".memory-photo")) {
     photo.addEventListener("click", () => {
