@@ -791,7 +791,7 @@ body {
     padding: .7rem .95rem;
     border: 1px solid #e2b5c4;
     border-radius: .75rem;
-    background: #f9e3ea;
+    background: linear-gradient(125deg, #f9dce9, #e1e9ff);
     color: #632b48;
 }
 
@@ -968,7 +968,7 @@ body {
             <p>De los abrazos a las comiditas y las partidas juntos.</p>
             <button class="memory-photo" type="button" id="albumCoverPhoto">
                 <img src="fotos/abrazo-en-el-espejo.webp" alt="" loading="lazy" decoding="async">
-                <span>El abrazo frente al espejo</span>
+                <span>Fotito juntitos</span>
             </button>
         </div>
     </header>
@@ -983,7 +983,7 @@ body {
                 </button>
                 <button class="memory-photo" type="button">
                     <img src="fotos/manos-en-el-paseo.webp" alt="" loading="lazy" decoding="async">
-                    <span>Manos durante el paseo</span>
+                    <span>Esperando la micro</span>
                 </button>
                 <button class="memory-photo" type="button">
                     <img src="fotos/foto-espontanea.webp" alt="" loading="lazy">
@@ -998,36 +998,32 @@ body {
 
         <section class="album-page album-hands" aria-labelledby="handsHeading">
             <h2 id="handsHeading">Nuestras huellas</h2>
-            <p>Toca las dos huellas.</p>
+            <p>Nuestro lienzo de recuerdo</p>
             <div class="album-prints">
                 <button type="button" class="album-print album-print-pink" aria-pressed="false">
-                    <span aria-hidden="true">✋︎</span> Rosa
+                    <span aria-hidden="true">✋︎</span> Rosa - Tu
                 </button>
                 <button type="button" class="album-print album-print-dark" aria-pressed="false">
-                    <span aria-hidden="true">✋︎</span> Negra
+                    <span aria-hidden="true">✋︎</span> Negro - Yo
                 </button>
             </div>
             <p id="albumPrintMessage" class="album-print-message" role="status"></p>
-            <button class="memory-photo" type="button" id="albumPrintPhoto" hidden>
+            <button class="memory-photo" type="button" id="albumPrintPhoto" aria-label="Ver nuestro lienzo de recuerdo" hidden>
                 <img src="fotos/huellas-de-pintura.webp" alt="" loading="lazy" decoding="async">
-                <span>Las manos pintadas y sus huellas en los lienzos</span>
             </button>
         </section>
 
         <section class="album-page album-page-food" aria-labelledby="foodHeading">
-            <h2 id="foodHeading">Comiditas de a dos</h2>
+            <h2 id="foodHeading">Bajonsitos juntos</h2>
             <div class="memory-grid">
-                <button class="memory-photo" type="button">
+                <button class="memory-photo" type="button" aria-label="Dos platos y dos Coca-Colas">
                     <img src="fotos/dos-platos.webp" alt="" loading="lazy">
-                    <span>Dos platos y dos Coca-Colas</span>
                 </button>
-                <button class="memory-photo" type="button">
+                <button class="memory-photo" type="button" aria-label="La montaña de snacks">
                     <img src="fotos/montana-de-snacks.webp" alt="" loading="lazy">
-                    <span>La montaña de snacks</span>
                 </button>
-                <button class="memory-photo" type="button">
+                <button class="memory-photo" type="button" aria-label="La comida en cajitas">
                     <img src="fotos/comida-en-cajitas.webp" alt="" loading="lazy">
-                    <span>La comida en cajitas</span>
                 </button>
             </div>
         </section>
@@ -1036,18 +1032,18 @@ body {
             <h2 id="duoHeading" tabindex="-1">Nuestro dúo</h2>
             <button class="memory-photo" type="button" id="duoPhoto">
                 <img src="fotos/partida-de-a-dos.webp" alt="" loading="lazy" decoding="async">
-                <span>Dos personajes dentro de un corazón</span>
+                <span>Los 2 jugando duelos en Roblox</span>
             </button>
         </section>
     </div>
 
     <details class="album-song">
-        <summary>♫ Over the Moon · The Marías</summary>
-        <iframe title="Over the Moon de The Marías en Spotify"
-            src="https://open.spotify.com/embed/track/02wNtFxlr9dLmZXKT5TIF5"
+        <summary>♫ Lovers Rock · TV Girl</summary>
+        <iframe title="Lovers Rock de TV Girl en Spotify"
+            src="https://open.spotify.com/embed/track/6dBUzqjtbnIa1TwYbyw5CM"
             width="100%" height="152" loading="lazy"
             allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
-        <a href="https://open.spotify.com/track/02wNtFxlr9dLmZXKT5TIF5" target="_blank" rel="noopener">Abrir en Spotify</a>
+        <a href="https://open.spotify.com/track/6dBUzqjtbnIa1TwYbyw5CM" target="_blank" rel="noopener">Abrir en Spotify</a>
     </details>
 </section>
 
@@ -1129,7 +1125,10 @@ const memoryCaption = memoryDialog.querySelector("figcaption");
 
 function openMemoryPhoto(photo) {
     memoryImage.src = photo.querySelector("img").src;
-    memoryCaption.textContent = photo.querySelector("span").textContent;
+    const caption = photo.querySelector("span")?.textContent ?? "";
+    memoryCaption.textContent = caption;
+    memoryCaption.hidden = !caption;
+    memoryDialog.setAttribute("aria-label", photo.getAttribute("aria-label") ?? caption);
     memoryDialog.showModal();
 }
 
@@ -1191,7 +1190,7 @@ for (const print of prints) {
         print.setAttribute("aria-pressed", "true");
         const complete = [...prints].every(hand => hand.getAttribute("aria-pressed") === "true");
         printMessage.textContent = complete
-            ? "Rosa y negro, juntos en los dos lienzos. ♥"
+            ? "Ya puedes abrir la foto. ♥"
             : "Falta una huella.";
         albumPrintPhoto.hidden = !complete;
     });
