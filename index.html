@@ -1398,23 +1398,24 @@ body {
     font-weight: bold;
 }
 
-body.music-visible {
-    padding-bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
-}
-
 .soundtrack {
-    position: fixed;
-    bottom: calc(.55rem + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    z-index: 8;
-    transform: translateX(-50%);
-    width: min(calc(100% - 1.2rem), 32rem);
     padding: .4rem .5rem;
     border: 1px solid #fffaf4;
     border-radius: .9rem;
     background: linear-gradient(125deg, #f9dce9, #e1e9ff);
-    box-shadow: 0 8px 25px #46293d40;
     text-align: right;
+}
+
+.album > .soundtrack {
+    margin: .85rem clamp(.75rem, 3.25vw, 1.9rem) 0;
+}
+
+.letter-view {
+    align-self: flex-start;
+}
+
+.letter-view > .soundtrack {
+    width: 100%;
 }
 
 .soundtrack iframe {
@@ -1484,6 +1485,13 @@ body.music-visible {
             </button>
         </div>
     </header>
+
+    <aside class="soundtrack" data-track="3BUc2A0MJ53FHwiy3eohBt" aria-label="Música de esta sección">
+        <iframe width="100%" height="80" title="Nobody New de The Marías en Spotify"
+            data-src="https://open.spotify.com/embed/track/3BUc2A0MJ53FHwiy3eohBt"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <a href="https://open.spotify.com/track/3BUc2A0MJ53FHwiy3eohBt" target="_blank" rel="noopener">Abrir «Nobody New» en Spotify</a>
+    </aside>
 
     <div class="album-pages">
         <section class="album-page album-page-together" aria-labelledby="togetherHeading">
@@ -1577,6 +1585,13 @@ body.music-visible {
 
 <section class="experience letter-view" id="letterView" aria-label="la Cartita" hidden>
     <button class="back-button" type="button" data-back>← Volver al inicio</button>
+    <aside class="soundtrack" data-track="2GiJYvgVaD2HtM8GqD9EgQ" aria-label="Música de esta sección">
+        <iframe width="100%" height="80" title="Electric Love de BØRNS en Spotify"
+            data-src="https://open.spotify.com/embed/track/2GiJYvgVaD2HtM8GqD9EgQ"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <a href="https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ" target="_blank" rel="noopener">Abrir «Electric Love» en Spotify</a>
+    </aside>
+
     <div class="container" id="mainContainer">
         <div class="envelope">
             <button class="envelope-trigger" type="button" onclick="openLetter()" aria-label="Abrir el sobre"></button>
@@ -1604,14 +1619,6 @@ body.music-visible {
     </div>
 
 </section>
-
-<aside class="soundtrack" id="soundtrack" aria-label="Música para la Cartita" hidden>
-    <iframe id="spotifySlot" width="100%" height="80"
-        title="I Love You de Fontaines D.C. en Spotify"
-        data-src="https://open.spotify.com/embed/track/0ATqJ7xs61s7WSbkULUnhm"
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
-    <a href="https://open.spotify.com/track/0ATqJ7xs61s7WSbkULUnhm" target="_blank" rel="noopener">Abrir «I Love You» en Spotify</a>
-</aside>
 
 <dialog class="memory-dialog" id="memoryDialog" aria-label="Foto del álbum">
     <form class="memory-toolbar" method="dialog">
@@ -1685,41 +1692,47 @@ const letterHeading = document.getElementById("letterHeading");
 const showLetterButton = document.getElementById("showLetter");
 const showSkyButton = document.getElementById("showSky");
 const showAlbumButton = document.getElementById("showAlbum");
-const soundtrack = document.getElementById("soundtrack");
-let soundtrackPlayer;
+const soundtracks = Array.from(document.querySelectorAll(".soundtrack"), panel => ({
+    panel,
+    view: panel.closest(".experience"),
+    active: false,
+    player: null
+}));
 
 window.onSpotifyIframeApiReady = api => {
-    api.createController(document.getElementById("spotifySlot"), {
-        uri: "spotify:track:0ATqJ7xs61s7WSbkULUnhm",
-        width: "100%",
-        height: 80
-    }, player => {
-        const frame = soundtrack.querySelector("iframe");
-        frame.title = "I Love You de Fontaines D.C. en Spotify";
-        frame.loading = "eager";
-        player.addListener("ready", () => {
-            soundtrackPlayer = player;
-            if (!soundtrack.hidden) soundtrackPlayer.play();
+    for (const soundtrack of soundtracks) {
+        const frame = soundtrack.panel.querySelector("iframe");
+        const { title } = frame;
+        api.createController(frame, {
+            uri: "spotify:track:" + soundtrack.panel.dataset.track,
+            width: "100%",
+            height: 80
+        }, player => {
+            const embed = soundtrack.panel.querySelector("iframe");
+            embed.title = title;
+            embed.loading = "eager";
+            player.addListener("ready", () => {
+                soundtrack.player = player;
+                if (soundtrack.active) player.play();
+            });
         });
-    });
+    }
 };
 
-function updateSoundtrack(show) {
-    if (soundtrack.hidden === !show) return;
-    soundtrack.hidden = !show;
-    document.body.classList.toggle("music-visible", show);
-    const fallback = document.getElementById("spotifySlot");
-    if (fallback) {
-        if (show) {
-            fallback.src = fallback.dataset.src;
+function updateSoundtracks(view) {
+    for (const soundtrack of soundtracks) {
+        const active = soundtrack.view === view;
+        if (soundtrack.active === active) continue;
+        soundtrack.active = active;
+
+        const fallback = soundtrack.panel.querySelector("iframe[data-src]");
+        if (active) {
+            if (fallback) fallback.src = fallback.dataset.src;
+            soundtrack.player?.play();
         } else {
-            fallback.removeAttribute("src");
+            if (fallback) fallback.removeAttribute("src");
+            soundtrack.player?.pause();
         }
-    }
-    if (show) {
-        soundtrackPlayer?.play();
-    } else {
-        soundtrackPlayer?.pause();
     }
 }
 
@@ -1728,7 +1741,7 @@ function showView(view, focusTarget) {
         screen.hidden = screen !== view;
     }
     overlay.classList.toggle("active", view === letterView && opened);
-    updateSoundtrack(view === letterView || view === albumView);
+    updateSoundtracks(view);
     focusTarget.focus();
 }
 
