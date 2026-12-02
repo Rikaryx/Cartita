@@ -366,6 +366,269 @@ body {
         transition: none;
     }
 }
+.experience[hidden],
+.sky-footer [hidden] {
+    display: none;
+}
+
+.experience button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.experience button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.home {
+    width: min(100%, 39rem);
+    padding: clamp(1.4rem, 5vw, 3rem);
+    border: 1px solid #fff8f6;
+    border-radius: 1.5rem;
+    background: linear-gradient(155deg, #fffbf6, #fff0f2);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.home h1,
+.sky-header h1 {
+    margin: 0;
+    font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
+    font-size: clamp(2.35rem, 8vw, 3.65rem);
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.home-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.55rem, 3vw, 1rem);
+    margin-top: clamp(1.2rem, 4vw, 2rem);
+}
+
+.home-options button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .55rem;
+    min-height: 7.5rem;
+    padding: .65rem .35rem;
+    border: 1px solid #e1bbc9;
+    border-radius: .9rem;
+    background: linear-gradient(145deg, #fff6f2, #fbe2e9);
+    color: #692541;
+    font-weight: bold;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.home-options button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px #69254121;
+}
+
+.home-options .sky-option {
+    border-color: #36264a;
+    background: radial-gradient(ellipse at 70% 0%, #5a426c, #231a38);
+    color: #fff0db;
+}
+
+.home-icon {
+    font-size: 1.9rem;
+    line-height: 1;
+}
+
+.letter-view {
+    display: grid;
+    justify-items: center;
+    gap: .75rem;
+    width: min(100%, 46rem);
+}
+
+.letter-view > .container {
+    display: block;
+}
+
+.experience .back-button {
+    position: relative;
+    z-index: 4;
+    min-height: 2.75rem;
+    padding: .4rem .85rem;
+    border: 1px solid #dbb0c0;
+    border-radius: 999px;
+    background: #fff6f4;
+    color: #692541;
+}
+
+.letter-view .back-button {
+    justify-self: start;
+}
+
+.envelope-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--rose);
+}
+
+.experience .envelope-trigger:focus-visible {
+    outline-offset: -5px;
+}
+
+.container.open .envelope-trigger {
+    display: none;
+}
+
+.sky {
+    width: min(100%, 36rem);
+    overflow: hidden;
+    border: 1px solid #72547d;
+    border-radius: 1.5rem;
+    background: #211735;
+    color: #fff5eb;
+    box-shadow: var(--shadow);
+}
+
+.sky-header {
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+    padding: 1rem 1rem 0;
+    text-align: center;
+}
+
+.sky-header .back-button {
+    justify-self: start;
+    border-color: #84668b;
+    background: #382749;
+    color: #fff5eb;
+}
+
+.sky-header h1 {
+    font-size: clamp(2.15rem, 7vw, 3.1rem);
+}
+
+.sky-header p {
+    margin: 0;
+    color: #e6d1e9;
+    font-size: .95rem;
+}
+
+.sky-field {
+    position: relative;
+    aspect-ratio: 6 / 5;
+    margin: .25rem .5rem 0;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 8% 19%, #f9ebff 0 1px, transparent 1.6px),
+        radial-gradient(circle at 91% 24%, #fae3ff 0 1px, transparent 1.6px),
+        radial-gradient(circle at 46% 8%, #ffeac9 0 1px, transparent 1.8px),
+        radial-gradient(circle at 25% 58%, #e0b8eb 0 1px, transparent 1.6px),
+        radial-gradient(circle at 76% 57%, #f9ebff 0 1px, transparent 1.6px),
+        radial-gradient(circle at 12% 78%, #d2a2d8 0 1px, transparent 1.6px),
+        radial-gradient(circle at 86% 84%, #ffeac9 0 1px, transparent 1.7px),
+        radial-gradient(ellipse at 50% 45%, #4c326a, transparent 69%);
+}
+
+.sky-path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sky-star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid #e4c5f25c;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #49335de8;
+    color: #f3d8fc;
+}
+
+.sky-star span {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.sky-star:hover {
+    border-color: #f3d8fc;
+}
+
+.sky-star[aria-pressed="true"] {
+    border-color: #ffe9ac;
+    background: #6d4a72;
+    color: #ffe9ac;
+    text-shadow: 0 0 8px #ffd87a;
+    box-shadow: 0 0 18px #ffc87675;
+}
+
+.sky-star[aria-pressed="true"] span {
+    animation: star-light .52s ease-out;
+}
+
+@keyframes star-light {
+    from { transform: scale(.7); }
+    45% { transform: scale(1.5); }
+    to { transform: scale(1); }
+}
+
+.sky-footer {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .4rem;
+    min-height: 6.8rem;
+    padding: 0 .75rem 1rem;
+    text-align: center;
+}
+
+.sky-footer p {
+    margin: 0;
+}
+
+.sky-progress {
+    color: #e6d1e9;
+    font-size: .9rem;
+}
+
+.sky-dedication {
+    color: #ffe9ac;
+    font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
+    font-size: 1.75rem;
+}
+
+.experience .sky-replay {
+    min-height: 2.75rem;
+    padding: .35rem .8rem;
+    border: 1px solid #c99cbe;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff5eb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-options button {
+        transition: none;
+    }
+
+    .sky-star[aria-pressed="true"] span {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
@@ -379,55 +642,199 @@ body {
     <button onclick="checkPassword()">Entrar</button>
 </div>
 
-<div class="container" id="mainContainer" onclick="openLetter()">
-    <div class="envelope">
+<main class="experience home" id="homeView" aria-labelledby="homeHeading" hidden>
+    <h1 id="homeHeading" tabindex="-1">Para mi Lunita 🤍</h1>
+    <div class="home-options">
+        <button id="showLetter" type="button">
+            <span class="home-icon" aria-hidden="true">✉</span>
+            La cartita
+        </button>
+        <button class="sky-option" id="showSky" type="button">
+            <span class="home-icon" aria-hidden="true">✦</span>
+            Un cielo para ti
+        </button>
+    </div>
+</main>
 
-        <div class="front-text">
-            <div class="left">De: Ricardo</div>
-            <div class="right">Para: Lunita &lt;33</div>
-            <div class="date">14/02/26</div>
-        </div>
+<section class="experience sky" id="skyView" aria-labelledby="skyHeading" hidden>
+    <header class="sky-header">
+        <button class="back-button" type="button" data-back>← Volver al inicio</button>
+        <h1 id="skyHeading" tabindex="-1">Un cielo para ti</h1>
+        <p>Enciende las estrellas para descubrir qué dibujan.</p>
+    </header>
+    <div class="sky-field" id="skyField">
+        <canvas class="sky-path" id="skyPath" width="1200" height="1000" aria-hidden="true"></canvas>
+    </div>
+    <footer class="sky-footer">
+        <p class="sky-progress" id="skyProgress" role="status"></p>
+        <p class="sky-dedication" id="skyDedication" hidden>Para mi Lunita 🤍</p>
+        <button class="sky-replay" id="skyReplay" type="button" hidden>Volver a encenderlas</button>
+    </footer>
+</section>
 
-        <div class="side-left"></div>
-        <div class="side-right"></div>
-        <div class="flap"></div>
+<section class="experience letter-view" id="letterView" aria-label="La cartita" hidden>
+    <button class="back-button" type="button" data-back>← Volver al inicio</button>
+    <div class="container" id="mainContainer">
+        <div class="envelope">
+            <button class="envelope-trigger" type="button" onclick="openLetter()" aria-label="Abrir el sobre"></button>
 
-        <div class="letter">
-            <h2 style="margin-top:0;color:#c2185b;">Para mi Lunita 🤍</h2>
-            <div class="text" id="typedText"></div>
-
-            <div style="margin-top:30px;">
-                <p style="text-align:center; color:#c2185b; font-weight:bold;">
-                    Te la dedico :3 🤍
-                </p>
-
-                <iframe 
-                style="border-radius:12px" 
-                src="https://open.spotify.com/embed/track/2GiJYvgVaD2HtM8GqD9EgQ" 
-                width="100%" 
-                height="152" 
-                frameBorder="0" 
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                loading="lazy">
-                </iframe>
+            <div class="front-text">
+                <div class="left">De: Ricardo</div>
+                <div class="right">Para: Lunita &lt;33</div>
+                <div class="date">14/02/26</div>
             </div>
 
-            <div class="inside-date">14/02/26</div>
-        </div>
+            <div class="side-left"></div>
+            <div class="side-right"></div>
+            <div class="flap"></div>
 
+            <div class="letter">
+                <h2 id="letterHeading" tabindex="-1" style="margin-top:0;color:#c2185b;">Para mi Lunita 🤍</h2>
+                <div class="text" id="typedText"></div>
+
+                <div style="margin-top:30px;">
+                    <p style="text-align:center; color:#c2185b; font-weight:bold;">
+                        Te la dedico :3 🤍
+                    </p>
+
+                    <iframe
+                    style="border-radius:12px"
+                    src="https://open.spotify.com/embed/track/2GiJYvgVaD2HtM8GqD9EgQ"
+                    width="100%"
+                    height="152"
+                    frameBorder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="inside-date">14/02/26</div>
+            </div>
+
+        </div>
     </div>
-</div>
+
+</section>
 
 <script>
 let opened=false;
-let petalInterval;
+
+const homeView = document.getElementById("homeView");
+const letterView = document.getElementById("letterView");
+const skyView = document.getElementById("skyView");
+const overlay = document.getElementById("overlay");
+const envelopeTrigger = document.querySelector(".envelope-trigger");
+const letterHeading = document.getElementById("letterHeading");
+const showLetterButton = document.getElementById("showLetter");
+const showSkyButton = document.getElementById("showSky");
+
+function showView(view, focusTarget) {
+    for (const screen of [homeView, letterView, skyView]) {
+        screen.hidden = screen !== view;
+    }
+    overlay.classList.toggle("active", view === letterView && opened);
+    focusTarget.focus();
+}
+
+showLetterButton.addEventListener("click", () => {
+    showView(letterView, opened ? letterHeading : envelopeTrigger);
+});
+
+showSkyButton.addEventListener("click", () => {
+    showView(skyView, document.getElementById("skyHeading"));
+});
+
+for (const button of document.querySelectorAll("[data-back]")) {
+    button.addEventListener("click", () => {
+        showView(homeView, letterView.contains(button) ? showLetterButton : showSkyButton);
+    });
+}
+
+const skyField = document.getElementById("skyField");
+const skyPath = document.getElementById("skyPath");
+const skyContext = skyPath.getContext("2d");
+const skyProgress = document.getElementById("skyProgress");
+const skyDedication = document.getElementById("skyDedication");
+const skyReplay = document.getElementById("skyReplay");
+const starPositions = [
+    [50, 27],
+    [69, 15],
+    [85, 34],
+    [50, 79],
+    [15, 34],
+    [31, 15]
+];
+const litStars = new Set();
+
+const stars = starPositions.map(([x, y], index) => {
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "sky-star";
+    star.style.setProperty("--x", x + "%");
+    star.style.setProperty("--y", y + "%");
+    star.setAttribute("aria-label", "Estrella " + (index + 1));
+
+    const spark = document.createElement("span");
+    spark.setAttribute("aria-hidden", "true");
+    spark.textContent = "✦";
+    star.appendChild(spark);
+
+    star.addEventListener("click", () => {
+        if (litStars.has(index)) return;
+        litStars.add(index);
+        renderSky();
+    });
+
+    skyField.appendChild(star);
+    return star;
+});
+
+function renderSky() {
+    const { width, height } = skyPath;
+    skyContext.clearRect(0, 0, width, height);
+    skyContext.strokeStyle = "#ffe7ae";
+    skyContext.lineWidth = 3;
+    skyContext.shadowColor = "#ffd188";
+    skyContext.shadowBlur = 12;
+    skyContext.beginPath();
+
+    stars.forEach((star, index) => {
+        const lit = litStars.has(index);
+        star.setAttribute("aria-pressed", String(lit));
+
+        const next = (index + 1) % stars.length;
+        if (lit && litStars.has(next)) {
+            const [x, y] = starPositions[index];
+            const [nextX, nextY] = starPositions[next];
+            skyContext.moveTo(x * width / 100, y * height / 100);
+            skyContext.lineTo(nextX * width / 100, nextY * height / 100);
+        }
+    });
+
+    skyContext.stroke();
+
+    const complete = litStars.size === stars.length;
+    skyProgress.textContent = complete
+        ? "Formaste un corazón con las estrellas."
+        : litStars.size + " de " + stars.length + " estrellas encendidas";
+    skyDedication.hidden = !complete;
+    skyReplay.hidden = !complete;
+}
+
+skyReplay.addEventListener("click", () => {
+    litStars.clear();
+    renderSky();
+    stars[0].focus();
+});
+
+renderSky();
 
 /* Contraseña */
 function checkPassword(){
     const pass=document.getElementById("password").value;
     if(pass==="23-01"){
         document.getElementById("lockScreen").style.display="none";
-        document.getElementById("mainContainer").style.display="block";
+        showView(homeView, document.getElementById("homeHeading"));
     } else {
         alert("Contraseña incorrecta ");
     }
@@ -439,7 +846,8 @@ function openLetter(){
     opened=true;
 
     document.querySelector('.container').classList.add('open');
-    document.getElementById("overlay").classList.add("active");
+    overlay.classList.add("active");
+    letterHeading.focus({ preventScroll: true });
 
     const letter=document.querySelector(".letter");
     letter.scrollTop=0;
@@ -447,18 +855,19 @@ function openLetter(){
     typeWriter();
 
     // Petalos al abrir waton
-    petalInterval=setInterval(createPetal,1200);
+    setInterval(createPetal,1200);
 }
 
 /* k caigan suave waton */
 function createPetal(){
+    if(letterView.hidden) return;
     const petal=document.createElement("div");
     petal.classList.add("petal");
     petal.innerHTML="🌸";
     petal.style.left=Math.random()*100+"vw";
     petal.style.animationDuration=(Math.random()*4+6)+"s";
     petal.style.opacity=Math.random();
-    document.body.appendChild(petal);
+    letterView.appendChild(petal);
     setTimeout(()=>petal.remove(),10000);
 }
 
