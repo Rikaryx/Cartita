@@ -1431,6 +1431,125 @@ body {
     color: #632b48;
     font-size: .8rem;
 }
+
+.home-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-options .cinema-option {
+    border-color: #e8c2c2;
+    background: linear-gradient(145deg, #fff4e2, #f6d6d9);
+    color: #74384b;
+}
+
+.cinema {
+    width: min(100%, 64rem);
+    padding: clamp(.8rem, 3vw, 2rem);
+    border: 1px solid #ac788680;
+    border-radius: clamp(1.1rem, 4vw, 2rem);
+    background:
+        radial-gradient(ellipse at 90% 0%, #623b5f, transparent 45%),
+        radial-gradient(ellipse at 5% 12%, #603044, transparent 50%),
+        #2a2137;
+    color: #fff5ec;
+    box-shadow: var(--shadow);
+}
+
+.cinema-header {
+    display: grid;
+    justify-items: center;
+    gap: .65rem;
+    padding: 0 .15rem clamp(1rem, 3vw, 1.8rem);
+    border-bottom: 1px solid #d3a7b340;
+    text-align: center;
+}
+
+.cinema-header .back-button {
+    justify-self: start;
+    border-color: #e7b6ce51;
+    background: #432d4b;
+    color: #fff5ec;
+}
+
+.cinema-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    aspect-ratio: 1;
+    border: 1px solid #f6c5b14d;
+    border-radius: 1rem;
+    background: #fff0e91a;
+    font-size: 1.5rem;
+}
+
+.cinema h1 {
+    margin: 0;
+    color: #ffead6;
+    font: 500 clamp(1.85rem, 6vw, 3.5rem) / 1.04 var(--display-font);
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(.55rem, 2vw, 1.05rem);
+    margin: clamp(.85rem, 3vw, 1.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.film-grid figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: clamp(.26rem, 1vw, .42rem);
+    border: 1px solid #bb8da45c;
+    border-radius: .65rem;
+    background: #3e2c48;
+}
+
+.film-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    border-radius: .35rem;
+    background: #271e34;
+    object-fit: contain;
+}
+
+.film-grid figcaption {
+    padding: .55rem .28rem .38rem;
+    color: #fff2e8;
+    font-size: clamp(.79rem, 2.65vw, .91rem);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+@media (min-width: 520px) {
+    .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 740px) {
+    .film-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 990px) {
+    .film-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (min-width: 601px) and (max-width: 800px) {
+    .home-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .home-options { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 
@@ -1469,8 +1588,136 @@ body {
             <span class="home-icon emoji" aria-hidden="true">📸</span>
             Nuestros recuerdos
         </button>
+        <button class="cinema-option" id="showCinema" type="button">
+            <span class="home-icon emoji" aria-hidden="true">🍿</span>
+            Películas vistas juntos
+        </button>
     </div>
 </main>
+
+<section class="experience cinema" id="cinemaView" aria-labelledby="cinemaHeading" hidden>
+    <header class="cinema-header">
+        <button class="back-button" type="button" data-back>← Volver al inicio</button>
+        <span class="cinema-icon emoji" aria-hidden="true">🎬</span>
+        <h1 id="cinemaHeading" tabindex="-1">Películas vistas juntos</h1>
+    </header>
+    <ul class="film-grid" role="list">
+        <li>
+            <figure>
+                <img src="posters/el-conjuro.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>El conjuro</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/el-conjuro-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>El conjuro 2</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/el-conjuro-el-diablo.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>El conjuro: El diablo me obligó a hacerlo</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/el-conjuro-ultimos-ritos.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>El conjuro: Últimos ritos</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/annabelle.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>Annabelle</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/annabelle-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>Annabelle 2: La creación</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/annabelle-3.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>Annabelle 3</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/la-monja.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>La monja</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/la-monja-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>La monja 2</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/la-maldicion-de-la-llorona.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>La maldición de la Llorona</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/the-notebook.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>The Notebook</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/que-paso-ayer.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>¿Qué pasó ayer?</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/que-paso-ayer-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>¿Qué pasó ayer? 2</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/que-paso-ayer-3.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>¿Qué pasó ayer? 3</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/el-tarot-de-la-muerte.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>El tarot de la muerte</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/jurassic-park.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>Jurassic Park</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/300.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>300</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/call-me-by-your-name.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>Call Me by Your Name</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <img src="posters/interstellar.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
+                <figcaption>Interstellar</figcaption>
+            </figure>
+        </li>
+    </ul>
+</section>
 
 <section class="experience album" id="albumView" aria-labelledby="albumHeading" hidden>
     <header class="album-header">
@@ -1686,12 +1933,14 @@ const homeView = document.getElementById("homeView");
 const letterView = document.getElementById("letterView");
 const skyView = document.getElementById("skyView");
 const albumView = document.getElementById("albumView");
+const cinemaView = document.getElementById("cinemaView");
 const overlay = document.getElementById("overlay");
 const envelopeTrigger = document.querySelector(".envelope-trigger");
 const letterHeading = document.getElementById("letterHeading");
 const showLetterButton = document.getElementById("showLetter");
 const showSkyButton = document.getElementById("showSky");
 const showAlbumButton = document.getElementById("showAlbum");
+const showCinemaButton = document.getElementById("showCinema");
 const soundtracks = Array.from(document.querySelectorAll(".soundtrack"), panel => ({
     panel,
     view: panel.closest(".experience"),
@@ -1737,7 +1986,7 @@ function updateSoundtracks(view) {
 }
 
 function showView(view, focusTarget) {
-    for (const screen of [homeView, letterView, skyView, albumView]) {
+    for (const screen of [homeView, letterView, skyView, albumView, cinemaView]) {
         screen.hidden = screen !== view;
     }
     overlay.classList.toggle("active", view === letterView && opened);
@@ -1757,10 +2006,15 @@ showAlbumButton.addEventListener("click", () => {
     showView(albumView, document.getElementById("albumHeading"));
 });
 
+showCinemaButton.addEventListener("click", () => {
+    showView(cinemaView, document.getElementById("cinemaHeading"));
+});
+
 for (const [view, trigger] of [
     [letterView, showLetterButton],
     [skyView, showSkyButton],
-    [albumView, showAlbumButton]
+    [albumView, showAlbumButton],
+    [cinemaView, showCinemaButton]
 ]) {
     view.querySelector("[data-back]").addEventListener("click", () => {
         showView(homeView, trigger);
