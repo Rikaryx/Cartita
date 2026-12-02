@@ -786,32 +786,6 @@ body {
     font-size: .9rem;
 }
 
-.album-song {
-    margin: 0 clamp(1rem, 4vw, 1.75rem) clamp(1rem, 4vw, 1.75rem);
-    padding: .7rem .95rem;
-    border: 1px solid #e2b5c4;
-    border-radius: .75rem;
-    background: linear-gradient(125deg, #f9dce9, #e1e9ff);
-    color: #632b48;
-}
-
-.album-song summary {
-    padding: .3rem 0;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.album-song iframe {
-    display: block;
-    border: 0;
-    border-radius: .7rem;
-    margin: .65rem 0;
-}
-
-.album-song a {
-    color: inherit;
-}
-
 @media (max-width: 480px) {
     .album-pages {
         grid-template-columns: minmax(0, 1fr);
@@ -1280,12 +1254,6 @@ body {
     aspect-ratio: 2 / 1;
 }
 
-.album-song {
-    margin-top: .1rem;
-    padding: .82rem 1.05rem;
-    border-color: #e2c8e8;
-}
-
 .sky {
     width: min(100%, 40rem);
     border-color: #997ca2;
@@ -1422,6 +1390,46 @@ body {
 .experience :is(h1, h2)[tabindex="-1"]:focus {
     outline: none;
 }
+
+.letter-dedication {
+    margin-top: 1.85rem;
+    color: var(--rose);
+    text-align: center;
+    font-weight: bold;
+}
+
+body.music-visible {
+    padding-bottom: calc(8.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.soundtrack {
+    position: fixed;
+    bottom: calc(.55rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    z-index: 8;
+    transform: translateX(-50%);
+    width: min(calc(100% - 1.2rem), 32rem);
+    padding: .4rem .5rem;
+    border: 1px solid #fffaf4;
+    border-radius: .9rem;
+    background: linear-gradient(125deg, #f9dce9, #e1e9ff);
+    box-shadow: 0 8px 25px #46293d40;
+    text-align: right;
+}
+
+.soundtrack iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: .55rem;
+}
+
+.soundtrack a {
+    display: inline-block;
+    padding: .28rem .32rem;
+    color: #632b48;
+    font-size: .8rem;
+}
 </style>
 </head>
 
@@ -1450,7 +1458,7 @@ body {
     <div class="home-options">
         <button id="showLetter" type="button">
             <span class="home-icon emoji" aria-hidden="true">💌</span>
-            La cartita
+            la Cartita
         </button>
         <button class="sky-option" id="showSky" type="button">
             <span class="home-icon emoji" aria-hidden="true">🌙</span>
@@ -1495,7 +1503,7 @@ body {
                 </button>
                 <button class="memory-photo" type="button">
                     <img src="fotos/gatito.webp" alt="" loading="lazy">
-                    <span>Un gatito curioso frente a la cámara</span>
+                    <span>Sunny</span>
                 </button>
             </div>
         </section>
@@ -1548,14 +1556,6 @@ body {
         </section>
     </div>
 
-    <details class="album-song">
-        <summary>♫ Lovers Rock · TV Girl</summary>
-        <iframe title="Lovers Rock de TV Girl en Spotify"
-            src="https://open.spotify.com/embed/track/6dBUzqjtbnIa1TwYbyw5CM"
-            width="100%" height="152" loading="lazy"
-            allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
-        <a href="https://open.spotify.com/track/6dBUzqjtbnIa1TwYbyw5CM" target="_blank" rel="noopener">Abrir en Spotify</a>
-    </details>
 </section>
 
 <section class="experience sky" id="skyView" aria-labelledby="skyHeading" hidden>
@@ -1575,7 +1575,7 @@ body {
     </footer>
 </section>
 
-<section class="experience letter-view" id="letterView" aria-label="La cartita" hidden>
+<section class="experience letter-view" id="letterView" aria-label="la Cartita" hidden>
     <button class="back-button" type="button" data-back>← Volver al inicio</button>
     <div class="container" id="mainContainer">
         <div class="envelope">
@@ -1595,21 +1595,7 @@ body {
                 <h2 id="letterHeading" tabindex="-1" style="margin-top:0;color:#c2185b;">Para mi Lunita 🤍</h2>
                 <div class="text" id="typedText"></div>
 
-                <div style="margin-top:30px;">
-                    <p style="text-align:center; color:#c2185b; font-weight:bold;">
-                        Te la dedico :3 🤍
-                    </p>
-
-                    <iframe
-                    style="border-radius:12px"
-                    src="https://open.spotify.com/embed/track/2GiJYvgVaD2HtM8GqD9EgQ"
-                    width="100%"
-                    height="152"
-                    frameBorder="0"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy">
-                    </iframe>
-                </div>
+                <p class="letter-dedication">Te la dedico :3 🤍</p>
 
                 <div class="inside-date">14/02/26</div>
             </div>
@@ -1618,6 +1604,14 @@ body {
     </div>
 
 </section>
+
+<aside class="soundtrack" id="soundtrack" aria-label="Música para la Cartita" hidden>
+    <iframe id="spotifySlot" width="100%" height="80"
+        title="I Love You de Fontaines D.C. en Spotify"
+        data-src="https://open.spotify.com/embed/track/0ATqJ7xs61s7WSbkULUnhm"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <a href="https://open.spotify.com/track/0ATqJ7xs61s7WSbkULUnhm" target="_blank" rel="noopener">Abrir «I Love You» en Spotify</a>
+</aside>
 
 <dialog class="memory-dialog" id="memoryDialog" aria-label="Foto del álbum">
     <form class="memory-toolbar" method="dialog">
@@ -1691,12 +1685,50 @@ const letterHeading = document.getElementById("letterHeading");
 const showLetterButton = document.getElementById("showLetter");
 const showSkyButton = document.getElementById("showSky");
 const showAlbumButton = document.getElementById("showAlbum");
+const soundtrack = document.getElementById("soundtrack");
+let soundtrackPlayer;
+
+window.onSpotifyIframeApiReady = api => {
+    api.createController(document.getElementById("spotifySlot"), {
+        uri: "spotify:track:0ATqJ7xs61s7WSbkULUnhm",
+        width: "100%",
+        height: 80
+    }, player => {
+        const frame = soundtrack.querySelector("iframe");
+        frame.title = "I Love You de Fontaines D.C. en Spotify";
+        frame.loading = "eager";
+        player.addListener("ready", () => {
+            soundtrackPlayer = player;
+            if (!soundtrack.hidden) soundtrackPlayer.play();
+        });
+    });
+};
+
+function updateSoundtrack(show) {
+    if (soundtrack.hidden === !show) return;
+    soundtrack.hidden = !show;
+    document.body.classList.toggle("music-visible", show);
+    const fallback = document.getElementById("spotifySlot");
+    if (fallback) {
+        if (show) {
+            fallback.src = fallback.dataset.src;
+        } else {
+            fallback.removeAttribute("src");
+        }
+    }
+    if (show) {
+        soundtrackPlayer?.play();
+    } else {
+        soundtrackPlayer?.pause();
+    }
+}
 
 function showView(view, focusTarget) {
     for (const screen of [homeView, letterView, skyView, albumView]) {
         screen.hidden = screen !== view;
     }
     overlay.classList.toggle("active", view === letterView && opened);
+    updateSoundtrack(view === letterView || view === albumView);
     focusTarget.focus();
 }
 
@@ -1912,6 +1944,7 @@ function typeWriter(){
     }
 }
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 
 </body>
 </html>
