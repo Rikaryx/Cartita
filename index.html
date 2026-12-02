@@ -1550,6 +1550,58 @@ body {
 @media (max-width: 600px) {
     .home-options { grid-template-columns: minmax(0, 1fr); }
 }
+
+.relationship-counters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.5rem, 2vw, 1rem);
+    margin-top: clamp(.7rem, 2.5vw, 1.25rem);
+}
+
+.relationship-counter {
+    padding: clamp(.65rem, 2.8vw, 1.35rem);
+    border: 1px solid #e7c0cf;
+    border-radius: .9rem;
+    background: linear-gradient(145deg, #fff5ed, #f9e6ec);
+    color: #642a47;
+}
+
+.relationship-counter-couple {
+    border-color: #cfc5ed;
+    background: linear-gradient(145deg, #faf0fa, #e9e5ff);
+    color: #473563;
+}
+
+.relationship-counter h2 {
+    margin: 0;
+    font: 500 clamp(.9rem, 2.9vw, 1.5rem) / 1.15 var(--display-font);
+    text-wrap: balance;
+}
+
+.relationship-counter time {
+    display: block;
+    margin-top: .3rem;
+    font-size: clamp(.68rem, 2.25vw, .88rem);
+}
+
+.relationship-elapsed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: clamp(.45rem, 2vw, 1.12rem);
+    row-gap: .05rem;
+    margin: .55rem 0 0;
+    font-size: clamp(.72rem, 2.25vw, .92rem);
+}
+
+.relationship-elapsed span {
+    white-space: nowrap;
+}
+
+.relationship-elapsed strong {
+    font-size: clamp(1.15rem, 4vw, 2rem);
+    font-variant-numeric: tabular-nums;
+}
 </style>
 </head>
 
@@ -1575,6 +1627,24 @@ body {
         <img class="home-photo" src="fotos/abrazo-en-el-espejo.webp" alt="Un abrazo frente al espejo"
             width="960" height="1280" loading="lazy" decoding="async">
     </div>
+    <section class="relationship-counters" aria-label="Tiempo juntos">
+        <article class="relationship-counter">
+            <h2>Desde que empezamos a hablar</h2>
+            <time datetime="2026-01-23T00:00:00-03:00">23 de enero de 2026</time>
+            <p class="relationship-elapsed">
+                <span><strong data-days>0</strong> días</span>
+                <span><strong data-hours>0</strong> horas</span>
+            </p>
+        </article>
+        <article class="relationship-counter relationship-counter-couple">
+            <h2>Desde que pololeamos</h2>
+            <time datetime="2026-09-19T00:00:00-03:00">19 de septiembre de 2026</time>
+            <p class="relationship-elapsed">
+                <span><strong data-days>0</strong> días</span>
+                <span><strong data-hours>0</strong> horas</span>
+            </p>
+        </article>
+    </section>
     <div class="home-options">
         <button id="showLetter" type="button">
             <span class="home-icon emoji" aria-hidden="true">💌</span>
@@ -1985,12 +2055,34 @@ function updateSoundtracks(view) {
     }
 }
 
+const relationshipCounters = Array.from(document.querySelectorAll(".relationship-counter"), card => ({
+    since: Date.parse(card.querySelector("time").dateTime),
+    days: card.querySelector("[data-days]"),
+    hours: card.querySelector("[data-hours]")
+}));
+
+function updateRelationshipCounters() {
+    const now = Date.now();
+    for (const counter of relationshipCounters) {
+        const elapsedHours = Math.floor(Math.max(0, now - counter.since) / 3_600_000);
+        const days = String(Math.floor(elapsedHours / 24));
+        const hours = String(elapsedHours % 24);
+        if (counter.days.textContent !== days) counter.days.textContent = days;
+        if (counter.hours.textContent !== hours) counter.hours.textContent = hours;
+    }
+}
+
+setInterval(() => {
+    if (!homeView.hidden) updateRelationshipCounters();
+}, 1000);
+
 function showView(view, focusTarget) {
     for (const screen of [homeView, letterView, skyView, albumView, cinemaView]) {
         screen.hidden = screen !== view;
     }
     overlay.classList.toggle("active", view === letterView && opened);
     updateSoundtracks(view);
+    if (view === homeView) updateRelationshipCounters();
     focusTarget.focus();
 }
 
