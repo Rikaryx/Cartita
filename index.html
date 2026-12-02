@@ -629,6 +629,207 @@ body {
     }
 }
 
+.home-options .album-option {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 4.5rem;
+    gap: .65rem;
+    background: linear-gradient(125deg, #fff6e9, #f3d4df);
+}
+
+.album {
+    width: min(100%, 47rem);
+    border: 1px solid #fff9f3;
+    border-radius: 1.45rem;
+    background: #fff7ed;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.album-header {
+    padding: 1rem clamp(1rem, 4vw, 2rem) 0;
+    background:
+        radial-gradient(ellipse at 50% 110%, #663f5d 0%, transparent 68%),
+        linear-gradient(135deg, #342536, #4a2a42 75%);
+    color: #fff4e6;
+}
+
+.album-header .back-button {
+    border-color: #a88398;
+    background: #513a49;
+    color: #fff4e6;
+}
+
+.album-cover {
+    padding: 0 0 clamp(1.35rem, 5vw, 2.45rem);
+    text-align: center;
+}
+
+.album-cover h1,
+.album-page h2 {
+    margin: 0;
+    font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.album-cover h1 {
+    font-size: clamp(2.45rem, 8vw, 4.35rem);
+}
+
+.album-cover p {
+    margin: .65rem 0 0;
+    color: #f6dacb;
+    font-size: .98rem;
+    line-height: 1.45;
+}
+
+.album-moon {
+    display: block;
+    color: #f7c991;
+    font-size: 2.65rem;
+    line-height: 1;
+}
+
+.album-pages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.8rem, 3vw, 1.2rem);
+    padding: clamp(1rem, 4vw, 1.75rem);
+}
+
+.album-page {
+    position: relative;
+    padding: clamp(1.05rem, 4vw, 1.45rem);
+    border: 1px solid #e4bfcc;
+    border-radius: .85rem;
+    background: #fffdf7;
+    color: #49273a;
+    box-shadow: 0 6px 16px #6e3b4d0d;
+}
+
+.album-page h2 {
+    font-size: clamp(1.8rem, 4.5vw, 2.45rem);
+}
+
+.album-page p {
+    margin: .55rem 0 0;
+    line-height: 1.5;
+}
+
+.album-moments {
+    margin: .8rem 0 0;
+    padding: 0 0 0 1.15rem;
+    line-height: 1.5;
+}
+
+.album-moments li + li {
+    margin-top: .3rem;
+}
+
+.album-page-together {
+    border-color: #e7c0ce;
+    background: #fff3f5;
+}
+
+.album-page-food {
+    border-color: #e6c9a9;
+    background: #fff5e3;
+}
+
+.album-page-duo {
+    border-color: #6a4964;
+    background: radial-gradient(ellipse at 75% 75%, #694768, #3d2b48);
+    color: #fff5e8;
+}
+
+.album-heart {
+    display: block;
+    color: #ffcee2;
+    font-size: 3.05rem;
+    line-height: 1;
+    margin-top: .35rem;
+}
+
+.album-prints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: .8rem;
+}
+
+.experience .album-print {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    padding: .35rem .65rem;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+    background: #fffaf6;
+}
+
+.album-print-pink {
+    color: #a7275b;
+}
+
+.album-print-dark {
+    color: #4f3750;
+}
+
+.album-print[aria-pressed="true"] {
+    background: #f4d4df;
+    box-shadow: inset 0 0 0 1px;
+}
+
+.album-print-dark[aria-pressed="true"] {
+    background: #e1d2e2;
+}
+
+.album-page .album-print-message {
+    min-height: 1.5rem;
+    font-size: .9rem;
+}
+
+.album-song {
+    margin: 0 clamp(1rem, 4vw, 1.75rem) clamp(1rem, 4vw, 1.75rem);
+    padding: .7rem .95rem;
+    border: 1px solid #e2b5c4;
+    border-radius: .75rem;
+    background: #f9e3ea;
+    color: #632b48;
+}
+
+.album-song summary {
+    padding: .3rem 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.album-song iframe {
+    display: block;
+    border: 0;
+    border-radius: .7rem;
+    margin: .65rem 0;
+}
+
+.album-song a {
+    color: inherit;
+}
+
+@media (max-width: 480px) {
+    .album-pages {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .album-cover {
+        padding-top: .55rem;
+    }
+}
+
 </style>
 </head>
 
@@ -653,8 +854,72 @@ body {
             <span class="home-icon" aria-hidden="true">✦</span>
             Un cielo para ti
         </button>
+        <button class="album-option" id="showAlbum" type="button">
+            <span class="home-icon" aria-hidden="true">♡</span>
+            Nuestros recuerdos
+        </button>
     </div>
 </main>
+
+<section class="experience album" id="albumView" aria-labelledby="albumHeading" hidden>
+    <header class="album-header">
+        <button class="back-button" type="button" data-back>← Volver al inicio</button>
+        <div class="album-cover">
+            <span class="album-moon" aria-hidden="true">☾</span>
+            <h1 id="albumHeading" tabindex="-1">Nuestros recuerdos</h1>
+            <p>De los abrazos a las comiditas y las partidas juntos.</p>
+        </div>
+    </header>
+
+    <div class="album-pages">
+        <section class="album-page album-page-together" aria-labelledby="togetherHeading">
+            <h2 id="togetherHeading">Juntitos</h2>
+            <ul class="album-moments">
+                <li>El abrazo frente al espejo</li>
+                <li>La flor amarilla</li>
+                <li>Las fotos de cualquier día</li>
+            </ul>
+        </section>
+
+        <section class="album-page album-hands" aria-labelledby="handsHeading">
+            <h2 id="handsHeading">Nuestras huellas</h2>
+            <p>Toca las dos huellas.</p>
+            <div class="album-prints">
+                <button type="button" class="album-print album-print-pink" aria-pressed="false">
+                    <span aria-hidden="true">✋︎</span> Rosa
+                </button>
+                <button type="button" class="album-print album-print-dark" aria-pressed="false">
+                    <span aria-hidden="true">✋︎</span> Negra
+                </button>
+            </div>
+            <p id="albumPrintMessage" class="album-print-message" role="status"></p>
+        </section>
+
+        <section class="album-page album-page-food" aria-labelledby="foodHeading">
+            <h2 id="foodHeading">Comiditas de a dos</h2>
+            <ul class="album-moments">
+                <li>Dos platos y dos Coca-Colas</li>
+                <li>La montaña de snacks</li>
+                <li>La comida en cajitas</li>
+            </ul>
+        </section>
+
+        <section class="album-page album-page-duo" aria-labelledby="duoHeading">
+            <h2 id="duoHeading" tabindex="-1">Nuestro dúo</h2>
+            <span class="album-heart" aria-hidden="true">♡</span>
+            <p>Dos personajes dentro de un corazón.</p>
+        </section>
+    </div>
+
+    <details class="album-song">
+        <summary>♫ Over the Moon · The Marías</summary>
+        <iframe title="Over the Moon de The Marías en Spotify"
+            src="https://open.spotify.com/embed/track/02wNtFxlr9dLmZXKT5TIF5"
+            width="100%" height="152" loading="lazy"
+            allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <a href="https://open.spotify.com/track/02wNtFxlr9dLmZXKT5TIF5" target="_blank" rel="noopener">Abrir en Spotify</a>
+    </details>
+</section>
 
 <section class="experience sky" id="skyView" aria-labelledby="skyHeading" hidden>
     <header class="sky-header">
@@ -668,6 +933,7 @@ body {
     <footer class="sky-footer">
         <p class="sky-progress" id="skyProgress" role="status"></p>
         <p class="sky-dedication" id="skyDedication" hidden>Para mi Lunita 🤍</p>
+        <button class="sky-replay" id="skyMemory" type="button" hidden>Ver nuestro dúo</button>
         <button class="sky-replay" id="skyReplay" type="button" hidden>Volver a encenderlas</button>
     </footer>
 </section>
@@ -722,14 +988,16 @@ let opened=false;
 const homeView = document.getElementById("homeView");
 const letterView = document.getElementById("letterView");
 const skyView = document.getElementById("skyView");
+const albumView = document.getElementById("albumView");
 const overlay = document.getElementById("overlay");
 const envelopeTrigger = document.querySelector(".envelope-trigger");
 const letterHeading = document.getElementById("letterHeading");
 const showLetterButton = document.getElementById("showLetter");
 const showSkyButton = document.getElementById("showSky");
+const showAlbumButton = document.getElementById("showAlbum");
 
 function showView(view, focusTarget) {
-    for (const screen of [homeView, letterView, skyView]) {
+    for (const screen of [homeView, letterView, skyView, albumView]) {
         screen.hidden = screen !== view;
     }
     overlay.classList.toggle("active", view === letterView && opened);
@@ -744,9 +1012,30 @@ showSkyButton.addEventListener("click", () => {
     showView(skyView, document.getElementById("skyHeading"));
 });
 
-for (const button of document.querySelectorAll("[data-back]")) {
-    button.addEventListener("click", () => {
-        showView(homeView, letterView.contains(button) ? showLetterButton : showSkyButton);
+showAlbumButton.addEventListener("click", () => {
+    showView(albumView, document.getElementById("albumHeading"));
+});
+
+for (const [view, trigger] of [
+    [letterView, showLetterButton],
+    [skyView, showSkyButton],
+    [albumView, showAlbumButton]
+]) {
+    view.querySelector("[data-back]").addEventListener("click", () => {
+        showView(homeView, trigger);
+    });
+}
+
+const prints = albumView.querySelectorAll(".album-print");
+const printMessage = document.getElementById("albumPrintMessage");
+
+for (const print of prints) {
+    print.addEventListener("click", () => {
+        print.setAttribute("aria-pressed", "true");
+        const complete = [...prints].every(hand => hand.getAttribute("aria-pressed") === "true");
+        printMessage.textContent = complete
+            ? "Rosa y negro, juntos en los dos lienzos. ♥"
+            : "Falta una huella.";
     });
 }
 
@@ -756,6 +1045,10 @@ const skyContext = skyPath.getContext("2d");
 const skyProgress = document.getElementById("skyProgress");
 const skyDedication = document.getElementById("skyDedication");
 const skyReplay = document.getElementById("skyReplay");
+const skyMemory = document.getElementById("skyMemory");
+skyMemory.addEventListener("click", () => {
+    showView(albumView, document.getElementById("duoHeading"));
+});
 const starPositions = [
     [50, 27],
     [69, 15],
@@ -819,6 +1112,7 @@ function renderSky() {
         : litStars.size + " de " + stars.length + " estrellas encendidas";
     skyDedication.hidden = !complete;
     skyReplay.hidden = !complete;
+    skyMemory.hidden = !complete;
 }
 
 skyReplay.addEventListener("click", () => {
