@@ -1602,28 +1602,6 @@ body {
     font-size: clamp(1.15rem, 4vw, 2rem);
     font-variant-numeric: tabular-nums;
 }
-
-.lock-card .entry-notice[hidden] {
-    display: none;
-}
-
-.lock-card .entry-notice {
-    display: flex;
-    align-items: start;
-    gap: .55rem;
-    font-size: .79rem;
-    line-height: 1.35;
-    font-weight: 500;
-}
-
-.lock-card .entry-notice input {
-    flex: 0 0 auto;
-    width: 1rem;
-    min-height: 1rem;
-    margin: .1rem 0 0;
-    padding: 0;
-    letter-spacing: normal;
-}
 </style>
 <link rel="stylesheet" href="vidrio.css?v=4">
 </head>
@@ -1638,10 +1616,6 @@ body {
         <h1>Para mi Lunita <span class="emoji" aria-hidden="true">🤍</span></h1>
         <label for="password">Contraseña</label>
         <input type="password" id="password" placeholder="•••••" required>
-        <label class="entry-notice" id="entryNotice" hidden>
-            <input type="checkbox" id="shareEntry">
-            <span>Conectar con Discord para avisar que abrí la Cartita. El mensaje solo dice «Se abrió la Cartita».</span>
-        </label>
         <button type="submit">Entrar</button>
     </form>
 </div>
@@ -2355,36 +2329,12 @@ skyReplay.addEventListener("click", () => {
 
 renderSky();
 
-const entryNoticeEndpoint = "https://discord.com/api/webhooks/1578159521405345813/PrvMNy4gvn4EyrXd2vAEWNrEI5JrpjkambaWQAdj9iuEbumX0M-R_sr3BoBY48Wb57Aw";
-const shareEntry = document.getElementById("shareEntry");
-document.getElementById("entryNotice").hidden = !entryNoticeEndpoint;
-let entryNoticeSent = false;
-
-function sendEntryNotice() {
-    if (!entryNoticeEndpoint || !shareEntry.checked || entryNoticeSent) return;
-    entryNoticeSent = true;
-    const payload = new FormData();
-    payload.append("payload_json", JSON.stringify({
-        content: "Se abrió la Cartita",
-        allowed_mentions: {parse: []}
-    }));
-    fetch(entryNoticeEndpoint, {
-        method: "POST",
-        mode: "no-cors",
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        keepalive: true,
-        body: payload
-    }).catch(() => {});
-}
-
 /* Contraseña */
 function checkPassword(){
     const pass=document.getElementById("password").value;
     if(pass==="23-01"){
         document.getElementById("lockScreen").style.display="none";
         showView(homeView, document.getElementById("homeHeading"));
-        sendEntryNotice();
     } else {
         alert("Contraseña incorrecta ");
     }
