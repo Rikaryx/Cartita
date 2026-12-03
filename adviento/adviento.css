@@ -1,0 +1,162 @@
+:root {
+    color-scheme: light;
+    --ink: #35263f;
+    --muted: #66536d;
+    --accent: #833451;
+    --paper: #fffaf2;
+    --line: #d7c1d4;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --serif: Fraunces, Georgia, serif;
+    font: 16px var(--sans);
+    color: var(--ink);
+    background: #eee6f5;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(.7rem, 3vw, 2rem);
+    background: radial-gradient(at 10% 8%, #fff3da, transparent 48%),
+        radial-gradient(at 96% 24%, #dcdffc, transparent 60%),
+        linear-gradient(150deg, #f7e8f3, #f2dce7);
+}
+main { width: min(100%, 61rem); margin-inline: auto; }
+button, input, textarea, select { font: inherit; }
+button, .back {
+    min-height: 2.75rem;
+    padding: .55rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: .7rem;
+    background: #fffaf4;
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+}
+a { color: var(--accent); }
+.back { display: inline-flex; align-items: center; text-decoration: none; font-size: .85rem; }
+:focus-visible { outline: 2px solid #844171; outline-offset: 3px; }
+h1:focus { outline: none; }
+.primary { background: #7d385d; color: #fff; border-color: #7d385d; }
+.primary:hover { background: #65304d; }
+h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
+h1 { margin: .3rem 0; font-size: clamp(2rem, 7vw, 4rem); }
+h2 { margin: .2rem 0 .9rem; font-size: clamp(1.6rem, 5vw, 2.45rem); }
+p { margin: .6rem 0; line-height: 1.5; }
+label { display: grid; gap: .32rem; font-size: .9rem; font-weight: 600; }
+input, textarea, select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .6rem .7rem;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    color: var(--ink);
+    background: #fff;
+}
+textarea { resize: vertical; }
+.message { margin: 0; color: var(--accent); font-size: .87rem; }
+.gate {
+    width: min(100%, 28rem);
+    margin: clamp(1rem, 12vh, 7rem) auto 0;
+    padding: clamp(1rem, 5vw, 2rem);
+    border: 1px solid #fff;
+    border-radius: 1.5rem;
+    background: var(--paper);
+    box-shadow: 0 18px 60px #5c355826;
+}
+.gate form { display: grid; gap: .55rem; margin-top: 1.5rem; }
+.gate-icon { display: block; margin-top: 1rem; font: 2rem "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+#calendar {
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: clamp(1rem,4vw,1.8rem);
+    background: var(--paper);
+    box-shadow: 0 26px 70px #5c355826;
+}
+.masthead {
+    padding: clamp(.85rem, 3.7vw, 2rem);
+    background: radial-gradient(at 95% 5%, #71567f, transparent 60%),
+        linear-gradient(135deg, #3c294c, #59334d);
+    color: #fff4ec;
+}
+.masthead .back { border-color: #ffffff45; background: #fff4ec16; color: inherit; }
+.masthead .back:focus-visible { outline-color: #fff4ec; }
+.calendar-intro { margin-top: clamp(1.2rem, 4vw, 2.4rem); }
+.calendar-intro p { margin: .45rem 0; color: #f8ddec; }
+.calendar-body { padding: clamp(.75rem, 3vw, 1.8rem); }
+.editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .85rem; }
+.doors {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.38rem, 1.75vw, .9rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.doors li { display: flex; min-width: 0; }
+.door {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .18rem;
+    width: 100%;
+    min-height: clamp(5.15rem, 21vw, 8.3rem);
+    padding: .38rem .12rem;
+    border-color: #e4cee0;
+    border-radius: clamp(.5rem, 2.5vw, 1rem);
+    background: #f8e8ee;
+    position: relative;
+}
+.door:hover { border-color: #975a83; }
+.doors li:nth-child(3n+2) .door { background: #edf0fd; border-color: #d8dbef; }
+.doors li:nth-child(3n) .door { background: #f8efdc; border-color: #e8ddbf; }
+.door.is-open { box-shadow: inset 0 -3px #b67197; }
+.door-icon { font: clamp(.85rem, 3.7vw, 1.35rem) "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.door-number { color: #6c3356; font: 600 clamp(1.2rem, 5vw, 2.35rem)/1 var(--serif); }
+.door-status { color: #584461; font-size: clamp(.58rem, 2.05vw, .83rem); line-height: 1.2; }
+.settings { margin-top: 1rem; padding: .8rem; border: 1px solid var(--line); border-radius: .8rem; }
+summary { cursor: pointer; font-weight: 700; }
+.settings form, .day-form { display: grid; gap: .65rem; margin-top: .85rem; }
+.fields { display: grid; gap: .7rem; }
+.form-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+dialog {
+    width: min(calc(100% - 1.4rem), 35rem);
+    max-height: calc(100% - 1.4rem);
+    padding: 1rem;
+    border: 1px solid #fff;
+    border-radius: 1rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 17px 55px #26172e53;
+}
+dialog::backdrop { background: #26172ed6; backdrop-filter: blur(3px); }
+.close-row { display: flex; justify-content: end; }
+#copyLink { margin-top: .55rem; }
+.gift-content { overflow-wrap: anywhere; }
+.gift-text { white-space: pre-wrap; }
+.gift-content img, .gift-content video, .gift-content iframe, .gift-content audio {
+    display: block;
+    max-width: 100%;
+    margin: .65rem auto;
+    border: 0;
+    border-radius: .6rem;
+}
+.gift-content img { max-height: 62vh; object-fit: contain; }
+.gift-content audio, .gift-content video { width: 100%; }
+.gift-content iframe { width: 100%; }
+.gift-gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
+.gift-gallery figure { margin: 0; }
+.gift-gallery figcaption { text-align: center; }
+.gift-timer { color: var(--accent); font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.quiz-options { display: grid; gap: .35rem; }
+.puzzle-board { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 19rem); aspect-ratio: 1; margin: .7rem auto; }
+.puzzle-board button { min-height: 0; padding: .3rem; border-radius: 0; background-repeat: no-repeat; background-size: 300% 300%; color: #fff; text-shadow: 0 1px 4px #000; text-align: left; }
+.puzzle-board button[aria-pressed="true"] { outline: 3px solid #fff; outline-offset: -4px; }
+@media (min-width: 650px) {
+    .doors { grid-template-columns: repeat(6, minmax(0,1fr)); }
+}
+
+.doors li:last-child { grid-column: span 2; }
+.day-ideas .form-actions { margin-top: .55rem; }
+.day-ideas button { font-size: .83rem; font-weight: 500; }

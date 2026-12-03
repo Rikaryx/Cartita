@@ -1602,6 +1602,31 @@ body {
     font-size: clamp(1.15rem, 4vw, 2rem);
     font-variant-numeric: tabular-nums;
 }
+
+.home-options .advent-option {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 3.65rem;
+    padding: .55rem .9rem;
+    border: 1px solid #e0bece;
+    border-radius: .9rem;
+    background: linear-gradient(130deg, #f3e7ff, #f6dce3 65%, #fff1dc);
+    color: #663653;
+    font-size: .98rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-options .advent-option:hover {
+    border-color: #a16990;
+}
+
+.home-options .advent-option:focus-visible {
+    outline: 2px solid #8d4f78;
+    outline-offset: 3px;
+}
 </style>
 </head>
 
@@ -1662,6 +1687,10 @@ body {
             <span class="home-icon emoji" aria-hidden="true">🍿</span>
             Películas vistas juntos
         </button>
+        <a class="advent-option" href="adviento/">
+            <span class="home-icon emoji" aria-hidden="true">🎁</span>
+            Próximamente…
+        </a>
     </div>
 </main>
 
