@@ -129,36 +129,100 @@ body {
 }
 
 .relationship-counter {
+    --counter-tint: #884c70;
+    --counter-deep: #492b4d;
+    --counter-rim: #e5bbd9a8;
+    --counter-date: #ffdfed;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: minmax(2.2em, auto) auto 1fr;
     min-width: 0;
-    padding: clamp(.75rem, 2.6vw, 1.25rem);
-    border: 1px solid #fff9;
+    overflow: hidden;
+    padding: clamp(.66rem, 2.6vw, 1.25rem);
+    border: 1px solid var(--counter-rim);
     border-radius: var(--widget-radius);
-    background: linear-gradient(145deg, #fff9efa8, #f9dceba1);
-    box-shadow: inset 0 1px 0 #fffa, 0 7px 20px #75486611;
-    color: #65354d;
+    background: linear-gradient(143deg, var(--counter-tint), var(--counter-deep));
+    box-shadow: inset 0 1px 1px #ffffff63, inset 0 -1px 0 #ffffff20,
+        0 9px 21px #4b345728;
+    color: #fffafc;
 }
 
 .relationship-counter-couple {
-    background: linear-gradient(145deg, #fff6ffb0, #dfdff8b0);
-    color: #493763;
+    --counter-tint: #6065a1;
+    --counter-deep: #34355d;
+    --counter-rim: #d3d5ffa6;
+    --counter-date: #e0e4ff;
+}
+
+.relationship-counter::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -44% -28% 34% 4%;
+    border: 1px solid #fff4;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 61% 75%, #ffffff2d, #ffffff03 64%);
+    box-shadow: inset 0 -6px 12px #fff1;
+    transform: rotate(-20deg);
 }
 
 .relationship-counter h2 {
-    color: var(--ink);
+    align-self: start;
+    color: inherit;
     font-family: var(--interface-font);
-    font-size: clamp(.84rem, 2.3vw, 1.03rem);
+    font-size: clamp(.77rem, 2.3vw, 1.03rem);
     font-weight: 650;
-    letter-spacing: -.02em;
+    letter-spacing: -.015em;
+    text-wrap: initial;
 }
 
 .relationship-counter time {
-    color: #675365;
-    font-size: clamp(.65rem, 2.1vw, .83rem);
+    margin-top: .16rem;
+    color: var(--counter-date);
+    font-size: clamp(.63rem, 2.1vw, .83rem);
 }
 
-.relationship-elapsed strong {
+.relationship-counter .relationship-elapsed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-self: end;
+    align-items: end;
+    gap: clamp(.34rem, 2vw, .95rem);
+    margin-top: .65rem;
+    padding-top: .58rem;
+    border-top: 1px solid #fff4;
+}
+
+.relationship-counter .relationship-elapsed span {
+    display: grid;
+    gap: .24rem;
+    color: var(--counter-date);
+    font-size: clamp(.64rem, 2.2vw, .84rem);
+    line-height: 1;
+}
+
+.relationship-counter .relationship-elapsed span:last-child {
+    min-width: 2.25rem;
+    padding: .34rem clamp(.24rem, 1.5vw, .58rem);
+    border: 1px solid #fff5;
+    border-radius: .62rem;
+    background: #fff2;
+    box-shadow: inset 0 1px 0 #fff2;
+    text-align: center;
+}
+
+.relationship-counter .relationship-elapsed strong {
+    color: #fff;
+    font-size: clamp(1.68rem, 7.1vw, 3.25rem);
     font-weight: 650;
-    letter-spacing: -.045em;
+    letter-spacing: -.06em;
+    line-height: .95;
+}
+
+.relationship-counter .relationship-elapsed [data-hours] {
+    font-size: clamp(1rem, 4.7vw, 1.85rem);
+    letter-spacing: -.04em;
 }
 
 .home-options button,
