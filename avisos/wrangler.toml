@@ -1,0 +1,9 @@
+name = "cartita-aviso"
+main = "worker.mjs"
+compatibility_date = "2026-12-03"
+
+[vars]
+CARTITA_ORIGIN = "https://rikaryx.github.io"
+
+[observability]
+enabled = false
