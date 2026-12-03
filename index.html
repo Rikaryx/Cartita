@@ -1621,6 +1621,7 @@ body {
 </div>
 
 <main class="experience home" id="homeView" aria-labelledby="homeHeading" hidden>
+    <audio id="homeAmbience" src="musica/amor-de-siempre.mp3" preload="none" loop hidden></audio>
     <div class="home-hero">
         <h1 id="homeHeading" tabindex="-1">Para mi <em>Lunita</em>
             <span class="home-heart emoji" aria-hidden="true">🤍</span>
@@ -2001,6 +2002,7 @@ for (const photo of document.querySelectorAll(".memory-photo")) {
 let opened=false;
 
 const homeView = document.getElementById("homeView");
+const homeAmbience = document.getElementById("homeAmbience");
 const letterView = document.getElementById("letterView");
 const skyView = document.getElementById("skyView");
 const albumView = document.getElementById("albumView");
@@ -2082,8 +2084,14 @@ function showView(view, focusTarget) {
         screen.hidden = screen !== view;
     }
     overlay.classList.toggle("active", view === letterView && opened);
+    if (view !== homeView) homeAmbience.pause();
     updateSoundtracks(view);
-    if (view === homeView) updateRelationshipCounters();
+    if (view === homeView) {
+        updateRelationshipCounters();
+        homeAmbience.play().catch(() => {
+            // Some browsers block sound even after the password gesture.
+        });
+    }
     focusTarget.focus();
 }
 
