@@ -535,7 +535,9 @@ element("gateForm").addEventListener("submit", event => {
     element("calendar").hidden = false;
     unlocked = true;
     renderCalendar();
-    element("calendarTitle").focus();
+    const title = element("calendarTitle");
+    document.title = title.textContent + " · Cartita";
+    title.focus();
 });
 
 settingsForm.addEventListener("submit", event => {
