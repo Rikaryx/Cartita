@@ -535,17 +535,6 @@ body {
     gap: clamp(.55rem, 2vw, .85rem);
 }
 
-.lyrics-note {
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    aspect-ratio: 1;
-    border: 1px solid #fff6;
-    border-radius: .65rem;
-    background: #fff2;
-    color: #fff1fe;
-    font: 1.2rem var(--pixel-font);
-}
 
 .lyrics-title,
 .lyrics-artist {
@@ -718,15 +707,13 @@ body { background: #f2eff5; }
     font-family: var(--player-font);
 }
 .lyrics-header { gap: .85rem; }
-.lyrics-note {
+.player-cover {
+    display: block;
     width: clamp(3.05rem, 12vw, 4.1rem);
-    border: 1px solid #fff9;
-    border-radius: 23%;
-    background: radial-gradient(ellipse at 13% 10%, #fff7e8, transparent 56%),
-        radial-gradient(ellipse at 100% 90%, #a1a4d0, transparent 65%), #efcadd;
-    box-shadow: 0 3px 9px #21152940, inset 0 1px 1px #fff;
-    color: #61465d;
-    font: 700 clamp(1.9rem, 7vw, 2.5rem)/1 system-ui;
+    height: auto;
+    border: 1px solid #fff7;
+    border-radius: 19%;
+    box-shadow: 0 3px 9px #21152940;
 }
 .lyrics-title, .lyrics-artist { font-family: var(--player-font); }
 .lyrics-title { font-weight: 670; letter-spacing: -.035em; }
@@ -781,7 +768,33 @@ body { background: #f2eff5; }
 .player-transport button:active { background: #ffffff24; }
 .player-transport button:disabled { opacity: .45; cursor: default; }
 .player-transport svg { width: 1.62rem; height: 1.62rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.player-transport svg text { fill: currentColor; stroke: none; text-anchor: middle; font: 650 12px system-ui; }
+.player-transport .seek-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    width: 4.5rem;
+    max-width: 30%;
+    height: 46px;
+    border: 1px solid #ffffff50;
+    border-radius: 999px;
+    background: linear-gradient(160deg, #ffffff26, #ffffff0c);
+    box-shadow: inset 0 1px 0 #ffffff30;
+    font: 650 .85rem/1 var(--player-font);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+.player-transport .seek-step svg { width: 1.08rem; height: 1.08rem; }
+#forward { flex-direction: row-reverse; }
+#forward svg { transform: scaleX(-1); }
+@media (hover: hover) {
+    .player-transport .seek-step:enabled:hover { background: #ffffff2a; }
+}
+.player-transport .seek-step:enabled:active {
+    background: #ffffff45;
+    box-shadow: inset 0 1px 3px #29182d55;
+}
 #togglePlayback svg { width: 2.1rem; height: 2.1rem; fill: currentColor; stroke: none; }
 #togglePlayback .pause-symbol, #togglePlayback.playing .play-symbol { display: none; }
 #togglePlayback.playing .pause-symbol { display: block; }
