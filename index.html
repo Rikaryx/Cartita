@@ -1603,7 +1603,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 </style>
-<link rel="stylesheet" href="vidrio.css?v=5">
+<link rel="stylesheet" href="vidrio.css?v=6">
 </head>
 
 <body>
@@ -1667,14 +1667,30 @@ body {
             Películas vistas juntos
         </button>
     </div>
-    <section class="lyrics-widget" id="homeLyrics" aria-labelledby="homeLyricsTitle" hidden>
+    <section class="lyrics-widget" id="homeLyrics" aria-labelledby="homeLyricsTitle">
         <div class="lyrics-header">
             <span class="lyrics-note" aria-hidden="true">♫</span>
             <div>
                 <h2 class="lyrics-title" id="homeLyricsTitle">Amor de Siempre</h2>
                 <p class="lyrics-artist">Cuco</p>
             </div>
-            <span class="lyrics-meter" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="lyrics-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        </div>
+        <div class="player-timeline">
+            <span id="elapsed">0:00</span>
+            <input id="scrubber" type="range" min="0" max="0" step="1" value="0" disabled aria-label="Posición de la canción">
+            <span id="remaining">−:−−</span>
+        </div>
+        <div class="player-transport">
+            <button type="button" id="rewind" aria-label="Retroceder 10 segundos" disabled>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7a11 11 0 1 1-3 9M8 2v6H2"/><text x="16" y="21">10</text></svg>
+            </button>
+            <button type="button" id="togglePlayback" aria-label="Reproducir">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path class="play-symbol" d="M7 4Q7 2 9 3L28 15Q30 16 28 17L9 29Q7 30 7 28Z"/><path class="pause-symbol" d="M6 4h7v24H6zM19 4h7v24h-7z"/></svg>
+            </button>
+            <button type="button" id="forward" aria-label="Avanzar 10 segundos" disabled>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 7a11 11 0 1 0 3 9M24 2v6h6"/><text x="16" y="21">10</text></svg>
+            </button>
         </div>
         <div class="lyrics-stage">
             <p id="homeLyricLine"></p>
@@ -2110,6 +2126,87 @@ for (const event of ["pause", "waiting", "ended"]) {
 homeAmbience.addEventListener("seeked", renderLyrics);
 homeLyricTrack.addEventListener("cuechange", renderLyrics);
 
+const scrubber = document.getElementById("scrubber");
+const elapsed = document.getElementById("elapsed");
+const remaining = document.getElementById("remaining");
+const togglePlayback = document.getElementById("togglePlayback");
+const rewind = document.getElementById("rewind");
+const forward = document.getElementById("forward");
+let pausedByListener = false;
+
+function formatClock(seconds) {
+    const whole = Math.max(0, Math.floor(seconds));
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+}
+
+function updateTimeline() {
+    const duration = homeAmbience.duration;
+    const ready = Number.isFinite(duration) && duration > 0;
+    const position = homeAmbience.currentTime;
+    elapsed.textContent = formatClock(position);
+    remaining.textContent = ready ? "−" + formatClock(duration - position) : "−:−−";
+    scrubber.disabled = rewind.disabled = forward.disabled = !ready;
+    if (!ready) return;
+    scrubber.max = Math.floor(duration);
+    scrubber.value = Math.floor(position);
+    scrubber.style.setProperty("--played", (100 * position / duration) + "%");
+    scrubber.setAttribute("aria-valuetext", formatClock(position) + " de " + formatClock(duration));
+}
+
+function updatePlaybackButton() {
+    const playing = !homeAmbience.paused && !homeAmbience.ended;
+    togglePlayback.classList.toggle("playing", playing);
+    togglePlayback.setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
+}
+
+function seekHomeAudio(seconds) {
+    if (!Number.isFinite(homeAmbience.duration)) return;
+    homeAmbience.currentTime = Math.max(0, Math.min(homeAmbience.duration, seconds));
+    updateTimeline();
+    renderLyrics();
+}
+
+scrubber.addEventListener("input", () => seekHomeAudio(Number(scrubber.value)));
+rewind.addEventListener("click", () => seekHomeAudio(homeAmbience.currentTime - 10));
+forward.addEventListener("click", () => seekHomeAudio(homeAmbience.currentTime + 10));
+togglePlayback.addEventListener("click", () => {
+    pausedByListener = !homeAmbience.paused;
+    if (pausedByListener) homeAmbience.pause();
+    else homeAmbience.play().catch(updatePlaybackButton);
+});
+for (const event of ["play", "pause", "ended"]) homeAmbience.addEventListener(event, updatePlaybackButton);
+for (const event of ["durationchange", "timeupdate", "seeked"]) homeAmbience.addEventListener(event, updateTimeline);
+
+// Match each bevel to the part of the phone wallpaper directly underneath it.
+const phoneGlass = matchMedia("(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-width: 960px) and (max-height: 600px)");
+const lenses = homeView.querySelectorAll(".home-hero, .relationship-counter, .home-options button, .lyrics-widget");
+let bevelFrame = 0;
+function alignBevels() {
+    bevelFrame = 0;
+    if (!phoneGlass.matches || homeView.hidden) return;
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    const scale = Math.max(width / 736, height / 1594);
+    const zoom = 1.16;
+    const photoWidth = 736 * scale;
+    const photoHeight = 1594 * scale;
+    homeView.style.setProperty("--lens-size", photoWidth * zoom + "px " + photoHeight * zoom + "px");
+    const boxes = Array.from(lenses, lens => lens.getBoundingClientRect());
+    lenses.forEach((lens, i) => {
+        const box = boxes[i];
+        const x = ((width - photoWidth) / 2 - box.left) * zoom - box.width * (zoom - 1) / 2;
+        const y = ((height - photoHeight) / 2 - box.top) * zoom - box.height * (zoom - 1) / 2;
+        lens.style.setProperty("--lens-position", x + "px " + y + "px");
+    });
+}
+function scheduleBevels() {
+    if (!bevelFrame && phoneGlass.matches && !homeView.hidden) bevelFrame = requestAnimationFrame(alignBevels);
+}
+window.addEventListener("scroll", scheduleBevels, {passive: true});
+window.addEventListener("resize", scheduleBevels);
+phoneGlass.addEventListener("change", scheduleBevels);
+new ResizeObserver(scheduleBevels).observe(homeView);
+
 const letterView = document.getElementById("letterView");
 const skyView = document.getElementById("skyView");
 const albumView = document.getElementById("albumView");
@@ -2195,7 +2292,7 @@ function showView(view, focusTarget) {
     updateSoundtracks(view);
     if (view === homeView) {
         updateRelationshipCounters();
-        homeAmbience.play().catch(() => {
+        if (!pausedByListener) homeAmbience.play().catch(() => {
             // Some browsers block sound even after the password gesture.
         });
     }
