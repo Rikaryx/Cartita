@@ -245,11 +245,6 @@ body {
     letter-spacing: -.015em;
 }
 
-.home-options .sky-option {
-    border-color: #ffffff80;
-    background: linear-gradient(145deg, #5e4b87, #392e5a 80%);
-    color: #fff7f2;
-}
 
 .home-options .album-option {
     background: linear-gradient(140deg, #fff6ffb5, #dfdcfaac);
@@ -282,11 +277,6 @@ body {
     box-shadow: 0 4px 9px #49335619, inset 0 1px 0 #fff9;
 }
 
-.sky-option .home-icon {
-    border-color: #fff6;
-    background: linear-gradient(145deg, #e0d1ff71, #aaa3ee23);
-    box-shadow: inset 0 1px 0 #fff4;
-}
 
 .experience .back-button {
     border-radius: 1.25rem;
@@ -297,7 +287,6 @@ body {
     backdrop-filter: blur(10px);
 }
 
-.sky-header .back-button,
 .cinema-header .back-button,
 .album-header .back-button {
     border-color: #ffffff54;
@@ -424,38 +413,9 @@ body {
     background: #fffa;
 }
 
-.sky,
 .cinema {
     border: 1px solid #ab94c6b3;
     box-shadow: 0 24px 64px #3c2a674d, inset 0 1px 0 #fff3;
-}
-
-.sky {
-    background:
-        radial-gradient(ellipse at 22% 88%, #5d4583 0%, transparent 53%),
-        radial-gradient(ellipse at 94% 0, #57518c 0%, transparent 51%),
-        var(--night-surface);
-}
-
-.sky-field {
-    border: 1px solid #d8c6ff40;
-    border-radius: var(--widget-radius);
-    box-shadow: inset 0 1px 0 #e1d0ff25;
-}
-
-.sky-star {
-    background: linear-gradient(145deg, #735b97cf, #463461e8);
-    box-shadow: inset 0 1px 0 #e4d2ff59;
-}
-
-.sky-star[aria-pressed="true"] {
-    color: #fff1b0;
-    background: linear-gradient(145deg, #96759b, #775386);
-}
-
-.experience .sky-replay {
-    border-color: #e4cbff78;
-    background: #e9d3ff18;
 }
 
 .cinema {
@@ -491,6 +451,10 @@ body {
 
     .home-options {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-options .cinema-option {
+        grid-column: 1 / -1;
     }
 
     .home-options button,

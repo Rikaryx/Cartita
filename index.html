@@ -366,8 +366,7 @@ body {
         transition: none;
     }
 }
-.experience[hidden],
-.sky-footer [hidden] {
+.experience[hidden] {
     display: none;
 }
 
@@ -391,8 +390,7 @@ body {
     text-align: center;
 }
 
-.home h1,
-.sky-header h1 {
+.home h1 {
     margin: 0;
     font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
     font-size: clamp(2.35rem, 8vw, 3.65rem);
@@ -427,11 +425,6 @@ body {
     box-shadow: 0 8px 16px #69254121;
 }
 
-.home-options .sky-option {
-    border-color: #36264a;
-    background: radial-gradient(ellipse at 70% 0%, #5a426c, #231a38);
-    color: #fff0db;
-}
 
 .home-icon {
     font-size: 1.9rem;
@@ -483,150 +476,11 @@ body {
     display: none;
 }
 
-.sky {
-    width: min(100%, 36rem);
-    overflow: hidden;
-    border: 1px solid #72547d;
-    border-radius: 1.5rem;
-    background: #211735;
-    color: #fff5eb;
-    box-shadow: var(--shadow);
-}
-
-.sky-header {
-    display: grid;
-    justify-items: center;
-    gap: .45rem;
-    padding: 1rem 1rem 0;
-    text-align: center;
-}
-
-.sky-header .back-button {
-    justify-self: start;
-    border-color: #84668b;
-    background: #382749;
-    color: #fff5eb;
-}
-
-.sky-header h1 {
-    font-size: clamp(2.15rem, 7vw, 3.1rem);
-}
-
-.sky-header p {
-    margin: 0;
-    color: #e6d1e9;
-    font-size: .95rem;
-}
-
-.sky-field {
-    position: relative;
-    aspect-ratio: 6 / 5;
-    margin: .25rem .5rem 0;
-    isolation: isolate;
-    background:
-        radial-gradient(circle at 8% 19%, #f9ebff 0 1px, transparent 1.6px),
-        radial-gradient(circle at 91% 24%, #fae3ff 0 1px, transparent 1.6px),
-        radial-gradient(circle at 46% 8%, #ffeac9 0 1px, transparent 1.8px),
-        radial-gradient(circle at 25% 58%, #e0b8eb 0 1px, transparent 1.6px),
-        radial-gradient(circle at 76% 57%, #f9ebff 0 1px, transparent 1.6px),
-        radial-gradient(circle at 12% 78%, #d2a2d8 0 1px, transparent 1.6px),
-        radial-gradient(circle at 86% 84%, #ffeac9 0 1px, transparent 1.7px),
-        radial-gradient(ellipse at 50% 45%, #4c326a, transparent 69%);
-}
-
-.sky-path {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-.sky-star {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 1px solid #e4c5f25c;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    background: #49335de8;
-    color: #f3d8fc;
-}
-
-.sky-star span {
-    font-size: 1.4rem;
-    line-height: 1;
-}
-
-.sky-star:hover {
-    border-color: #f3d8fc;
-}
-
-.sky-star[aria-pressed="true"] {
-    border-color: #ffe9ac;
-    background: #6d4a72;
-    color: #ffe9ac;
-    text-shadow: 0 0 8px #ffd87a;
-    box-shadow: 0 0 18px #ffc87675;
-}
-
-.sky-star[aria-pressed="true"] span {
-    animation: star-light .52s ease-out;
-}
-
-@keyframes star-light {
-    from { transform: scale(.7); }
-    45% { transform: scale(1.5); }
-    to { transform: scale(1); }
-}
-
-.sky-footer {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: .4rem;
-    min-height: 6.8rem;
-    padding: 0 .75rem 1rem;
-    text-align: center;
-}
-
-.sky-footer p {
-    margin: 0;
-}
-
-.sky-progress {
-    color: #e6d1e9;
-    font-size: .9rem;
-}
-
-.sky-dedication {
-    color: #ffe9ac;
-    font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
-    font-size: 1.75rem;
-}
-
-.experience .sky-replay {
-    min-height: 2.75rem;
-    padding: .35rem .8rem;
-    border: 1px solid #c99cbe;
-    border-radius: 999px;
-    background: transparent;
-    color: #fff5eb;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .home-options button {
         transition: none;
     }
 
-    .sky-star[aria-pressed="true"] span {
-        animation: none;
-    }
 }
 
 .home-options .album-option {
@@ -1070,9 +924,6 @@ body {
     background: linear-gradient(145deg, #fff8ef, #f8e1e8);
 }
 
-.home-options .sky-option {
-    background: radial-gradient(ellipse at 72% 3%, #57416f, #29233f);
-}
 
 .home-options .album-option {
     border-color: #c9bfec;
@@ -1090,9 +941,6 @@ body {
     font-size: 1.23rem;
 }
 
-.sky-option .home-icon {
-    background: #e9caff26;
-}
 
 .letter,
 .front-text {
@@ -1253,48 +1101,6 @@ body {
     aspect-ratio: 2 / 1;
 }
 
-.sky {
-    width: min(100%, 40rem);
-    border-color: #997ca2;
-    border-radius: clamp(1.15rem, 4vw, 2rem);
-    background:
-        radial-gradient(ellipse at 12% 100%, #4b325e, transparent 56%),
-        radial-gradient(ellipse at 90% 0, #534475, transparent 48%),
-        #211935;
-}
-
-.sky-header h1 {
-    font: 500 clamp(2rem, 7vw, 3.75rem) / 1.03 var(--display-font);
-    letter-spacing: -.045em;
-}
-
-.sky-header p {
-    padding: 0 .45rem;
-}
-
-.sky-field {
-    width: min(calc(100% - 1rem), 30rem);
-    margin-inline: auto;
-}
-
-.sky-star {
-    border-color: #f4dcff7d;
-    background: #38274fe8;
-}
-
-.sky-star[aria-pressed="true"] {
-    background: #735674;
-    box-shadow: 0 0 21px #ffcd8c96, 0 0 48px #f791e452;
-}
-
-.sky-footer {
-    min-height: 9rem;
-}
-
-.sky-dedication {
-    font-size: 2.05rem;
-}
-
 .memory-dialog {
     width: min(calc(100% - 1.25rem), 45rem);
     border: 1px solid #fffbef;
@@ -1432,7 +1238,7 @@ body {
 }
 
 .home-options {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .home-options .cinema-option {
@@ -1542,10 +1348,6 @@ body {
     .film-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-@media (min-width: 601px) and (max-width: 800px) {
-    .home-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 600px) {
     .home-options { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1602,7 +1404,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 </style>
-<link rel="stylesheet" href="vidrio.css?v=9">
+<link rel="stylesheet" href="vidrio.css?v=10">
 </head>
 
 <body>
@@ -1652,10 +1454,6 @@ body {
         <button id="showLetter" type="button">
             <span class="home-icon emoji" aria-hidden="true">💌</span>
             Cartita
-        </button>
-        <button class="sky-option" id="showSky" type="button">
-            <span class="home-icon emoji" aria-hidden="true">🌙</span>
-            Un cielo estrellado
         </button>
         <button class="album-option" id="showAlbum" type="button">
             <span class="home-icon emoji" aria-hidden="true">📸</span>
@@ -1915,23 +1713,6 @@ body {
         </section>
     </div>
 
-</section>
-
-<section class="experience sky" id="skyView" aria-labelledby="skyHeading" hidden>
-    <header class="sky-header">
-        <button class="back-button" type="button" data-back>← Volver al inicio</button>
-        <h1 id="skyHeading" tabindex="-1">Un cielo para ti</h1>
-        <p>Enciende las estrellas para descubrir qué dibujan.</p>
-    </header>
-    <div class="sky-field" id="skyField">
-        <canvas class="sky-path" id="skyPath" width="1200" height="1000" aria-hidden="true"></canvas>
-    </div>
-    <footer class="sky-footer">
-        <p class="sky-progress" id="skyProgress" role="status"></p>
-        <p class="sky-dedication" id="skyDedication" hidden>Para mi Lunita 🤍</p>
-        <button class="sky-replay" id="skyMemory" type="button" hidden>Ver nuestro dúo</button>
-        <button class="sky-replay" id="skyReplay" type="button" hidden>Volver a encenderlas</button>
-    </footer>
 </section>
 
 <section class="experience letter-view" id="letterView" aria-label="la Cartita" hidden>
@@ -2228,14 +2009,12 @@ for (const view of glassViews.keys()) bevelResize.observe(view);
 bevelResize.observe(document.body);
 
 const letterView = document.getElementById("letterView");
-const skyView = document.getElementById("skyView");
 const albumView = document.getElementById("albumView");
 const cinemaView = document.getElementById("cinemaView");
 const overlay = document.getElementById("overlay");
 const envelopeTrigger = document.querySelector(".envelope-trigger");
 const letterHeading = document.getElementById("letterHeading");
 const showLetterButton = document.getElementById("showLetter");
-const showSkyButton = document.getElementById("showSky");
 const showAlbumButton = document.getElementById("showAlbum");
 const showCinemaButton = document.getElementById("showCinema");
 const soundtracks = Array.from(document.querySelectorAll(".soundtrack"), panel => ({
@@ -2322,7 +2101,7 @@ setInterval(() => {
 }, 1000);
 
 function showView(view, focusTarget) {
-    for (const screen of [homeView, letterView, skyView, albumView, cinemaView]) {
+    for (const screen of [homeView, letterView, albumView, cinemaView]) {
         screen.hidden = screen !== view;
     }
     activeGlassView = glassViews.has(view) ? view : null;
@@ -2345,10 +2124,6 @@ showLetterButton.addEventListener("click", () => {
     showView(letterView, opened ? letterHeading : envelopeTrigger);
 });
 
-showSkyButton.addEventListener("click", () => {
-    showView(skyView, document.getElementById("skyHeading"));
-});
-
 showAlbumButton.addEventListener("click", () => {
     showView(albumView, document.getElementById("albumHeading"));
 });
@@ -2359,7 +2134,6 @@ showCinemaButton.addEventListener("click", () => {
 
 for (const [view, trigger] of [
     [letterView, showLetterButton],
-    [skyView, showSkyButton],
     [albumView, showAlbumButton],
     [cinemaView, showCinemaButton]
 ]) {
@@ -2383,91 +2157,6 @@ for (const print of prints) {
         if (complete) scheduleBevels();
     });
 }
-
-const skyField = document.getElementById("skyField");
-const skyPath = document.getElementById("skyPath");
-const skyContext = skyPath.getContext("2d");
-const skyProgress = document.getElementById("skyProgress");
-const skyDedication = document.getElementById("skyDedication");
-const skyReplay = document.getElementById("skyReplay");
-const skyMemory = document.getElementById("skyMemory");
-skyMemory.addEventListener("click", () => {
-    showView(albumView, document.getElementById("duoHeading"));
-    openMemoryPhoto(document.getElementById("duoPhoto"));
-});
-const starPositions = [
-    [50, 27],
-    [69, 15],
-    [85, 34],
-    [50, 79],
-    [15, 34],
-    [31, 15]
-];
-const litStars = new Set();
-
-const stars = starPositions.map(([x, y], index) => {
-    const star = document.createElement("button");
-    star.type = "button";
-    star.className = "sky-star";
-    star.style.setProperty("--x", x + "%");
-    star.style.setProperty("--y", y + "%");
-    star.setAttribute("aria-label", "Estrella " + (index + 1));
-
-    const spark = document.createElement("span");
-    spark.setAttribute("aria-hidden", "true");
-    spark.textContent = "✦";
-    star.appendChild(spark);
-
-    star.addEventListener("click", () => {
-        if (litStars.has(index)) return;
-        litStars.add(index);
-        renderSky();
-    });
-
-    skyField.appendChild(star);
-    return star;
-});
-
-function renderSky() {
-    const { width, height } = skyPath;
-    skyContext.clearRect(0, 0, width, height);
-    skyContext.strokeStyle = "#ffe7ae";
-    skyContext.lineWidth = 3;
-    skyContext.shadowColor = "#ffd188";
-    skyContext.shadowBlur = 12;
-    skyContext.beginPath();
-
-    stars.forEach((star, index) => {
-        const lit = litStars.has(index);
-        star.setAttribute("aria-pressed", String(lit));
-
-        const next = (index + 1) % stars.length;
-        if (lit && litStars.has(next)) {
-            const [x, y] = starPositions[index];
-            const [nextX, nextY] = starPositions[next];
-            skyContext.moveTo(x * width / 100, y * height / 100);
-            skyContext.lineTo(nextX * width / 100, nextY * height / 100);
-        }
-    });
-
-    skyContext.stroke();
-
-    const complete = litStars.size === stars.length;
-    skyProgress.textContent = complete
-        ? "Formaste un corazón con las estrellas."
-        : litStars.size + " de " + stars.length + " estrellas encendidas";
-    skyDedication.hidden = !complete;
-    skyReplay.hidden = !complete;
-    skyMemory.hidden = !complete;
-}
-
-skyReplay.addEventListener("click", () => {
-    litStars.clear();
-    renderSky();
-    stars[0].focus();
-});
-
-renderSky();
 
 /* Contraseña */
 function checkPassword(){
