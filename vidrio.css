@@ -608,7 +608,10 @@ body {
 }
 
 /* The raised rim and the clear face are lit separately. */
-body { background: #f2eff5; }
+body {
+    background: #4d374e linear-gradient(#291c3230, #291c3255) center / cover fixed;
+    background-image: linear-gradient(#291c3230, #291c3255), url("fondo-pc.webp");
+}
 
 .home {
     background: transparent;
