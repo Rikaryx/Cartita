@@ -653,3 +653,187 @@ body {
         to { transform: scaleY(1); }
     }
 }
+
+/* Vidrio claro sobre el fondo neutro y vidrio ahumado sobre las flores. */
+body {
+    background: #f2eff5;
+}
+
+.home {
+    border-color: #fff;
+    background: #fff4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 18px 44px #5745661c, inset 0 1px 0 #fff;
+}
+
+.home-hero,
+.relationship-counter,
+.home-options button,
+.lyrics-widget {
+    --lens-edge: #fff;
+    --lens-glint: #ffffffeb;
+    --lens-shade: #38284a33;
+    border-color: var(--lens-edge);
+    box-shadow:
+        inset 0 1px 1px var(--lens-glint),
+        inset 0 -1px 1px var(--lens-shade),
+        inset 1px 0 0 #fff6, 0 7px 18px #25173526;
+    -webkit-backdrop-filter: blur(8px) saturate(132%);
+    backdrop-filter: blur(8px) saturate(132%);
+}
+
+.home-hero {
+    background:
+        radial-gradient(ellipse at 12% 6%, #ffffffdc, transparent 70%),
+        linear-gradient(144deg, #f9e8edb5, #e6def8a8 62%, #d7e3faac);
+}
+
+.relationship-counter {
+    --counter-tint: #997084;
+    --counter-deep: #614259;
+    --counter-date: #fff0f5;
+    --lens-glint: #ffffff95;
+    background:
+        radial-gradient(ellipse at 12% 8%, #fff3 0%, transparent 66%),
+        linear-gradient(143deg, var(--counter-tint), var(--counter-deep));
+}
+
+.relationship-counter-couple {
+    --counter-tint: #7b7ca8;
+    --counter-deep: #4d4c77;
+    --counter-date: #f1edff;
+}
+
+.home-options button,
+.home-options .album-option,
+.home-options .cinema-option {
+    --lens-edge: #ffffffec;
+    background:
+        radial-gradient(ellipse at 10% 0%, #ffffffce 0%, transparent 64%),
+        linear-gradient(142deg, #fff9f6a8, var(--widget-tint, #efd8e5b8));
+}
+
+.home-options .sky-option {
+    --lens-edge: #f4ebffba;
+    --lens-glint: #fff8;
+    background:
+        radial-gradient(ellipse at 8% 0%, #d7bffa4d 0%, transparent 70%),
+        linear-gradient(147deg, #776396, #433960);
+}
+
+.home-options .album-option {
+    --widget-tint: #e0daf5bc;
+}
+
+.home-options .cinema-option {
+    --widget-tint: #f8e2d8c2;
+}
+
+.lyrics-widget {
+    --lens-glint: #ffecff90;
+    --lens-edge: #fff9;
+}
+
+@media (pointer: coarse) and (max-width: 767px),
+       (pointer: coarse) and (max-width: 960px) and (max-height: 600px) {
+    body {
+        isolation: isolate;
+        background: #32202c;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background:
+            linear-gradient(155deg, #180e2461, #26121b22 54%, #21132478),
+            url("fondo-movil.webp") center 50% / cover no-repeat;
+    }
+
+    .home {
+        border-color: #fffb;
+        background: #1c152732;
+        box-shadow: 0 17px 48px #23112147, inset 0 1px 0 #ffffff64;
+    }
+
+    .home-hero,
+    .relationship-counter,
+    .home-options button,
+    .lyrics-widget {
+        --lens-edge: #ffe6f28c;
+        --lens-glint: #ffffffab;
+        --lens-shade: #26162267;
+        -webkit-backdrop-filter: blur(7px) saturate(140%);
+        backdrop-filter: blur(7px) saturate(140%);
+    }
+
+    .home-hero {
+        background:
+            radial-gradient(ellipse at 20% 3%, #ffe3ef4d, transparent 65%),
+            linear-gradient(140deg, #31182a70, #21152a59);
+    }
+
+    .home h1 {
+        color: #fff9fd;
+        text-shadow: 0 2px 12px #281328d1;
+    }
+
+    .home h1 em {
+        color: #ffe0ec;
+    }
+
+    .home-heart {
+        background: #fff5;
+    }
+
+    .relationship-counter {
+        --counter-date: #fff2f8;
+        background:
+            radial-gradient(ellipse at 10% 0%, #ffdaec45, transparent 61%),
+            linear-gradient(145deg, #55283e91, #27152ebd);
+    }
+
+    .relationship-counter-couple {
+        background:
+            radial-gradient(ellipse at 10% 0%, #e4d6ff4d, transparent 61%),
+            linear-gradient(145deg, #46325c96, #241932bd);
+    }
+
+    .home-options button,
+    .home-options .album-option,
+    .home-options .cinema-option {
+        --lens-edge: #fff8;
+        color: #fffaff;
+        background:
+            radial-gradient(ellipse at 12% 0%, #fff5, transparent 61%),
+            linear-gradient(143deg, var(--widget-tint, #3f243b87), #241b2f99);
+        text-shadow: 0 1px 5px #160f20e8;
+    }
+
+    .home-options .sky-option {
+        --widget-tint: #483762b0;
+    }
+
+    .home-options .album-option {
+        --widget-tint: #583c6c98;
+    }
+
+    .home-options .cinema-option {
+        --widget-tint: #643245a8;
+    }
+
+    .home-icon,
+    .sky-option .home-icon {
+        border-color: #fff9;
+        background: linear-gradient(145deg, #fff8, #fff2);
+    }
+
+    .lyrics-widget {
+        background:
+            radial-gradient(ellipse at 95% 4%, #dbb4f25e, transparent 70%),
+            linear-gradient(132deg, #47223a9c, #22172dbd 76%);
+    }
+}
