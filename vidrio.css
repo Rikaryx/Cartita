@@ -654,7 +654,8 @@ body { background: #f2eff5; }
     backdrop-filter: none;
 }
 
-.home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget) {
+.home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget),
+.experience .collection-glass {
     --rim: clamp(2px, .82vw, 4px);
     position: relative;
     isolation: isolate;
@@ -666,7 +667,8 @@ body { background: #f2eff5; }
     backdrop-filter: blur(3px) saturate(124%);
 }
 
-.home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget)::before {
+.home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget)::before,
+.experience .collection-glass::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -818,7 +820,8 @@ body { background: #f2eff5; }
         background: linear-gradient(155deg, #20101e55, #23101a48 48%, #1c122359),
             url("fondo-movil.webp") center / cover no-repeat;
     }
-    .home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget) {
+    .home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget),
+.experience .collection-glass {
         color: #fff;
         --counter-date: #fffcfdeb;
         border-color: #fff5;
@@ -828,7 +831,8 @@ body { background: #f2eff5; }
         -webkit-backdrop-filter: blur(2px) saturate(112%);
         backdrop-filter: blur(2px) saturate(112%);
     }
-    .home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget)::before {
+    .home :is(.home-hero, .relationship-counter, .home-options button, .lyrics-widget)::before,
+.experience .collection-glass::before {
         opacity: .85;
         background: linear-gradient(135deg, #fff8, transparent 32%, #1e0f2638 60%, #fffa 86%, transparent),
             url("fondo-movil.webp") var(--lens-position, center) / var(--lens-size, cover) no-repeat;
@@ -842,4 +846,67 @@ body { background: #f2eff5; }
         border-color: #fff7;
         box-shadow: inset 0 1px 1px #fffa, 0 2px 5px #271a2e38;
     }
+}
+
+/* Glass frames for the two collections. */
+.experience:is(.album, .cinema) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.album-header, .cinema-header {
+    background: linear-gradient(130deg, #705768eb, #52465fe8);
+}
+.cinema-header {
+    padding: clamp(.9rem, 3vw, 1.8rem);
+}
+.album-header { margin: clamp(.75rem, 3.25vw, 1.9rem) clamp(.75rem, 3.25vw, 1.9rem) 0; }
+.film-grid figure.collection-glass {
+    background: linear-gradient(145deg, #756479e8, #41384ccc);
+    padding: clamp(.4rem, 1.25vw, .65rem);
+}
+:is(.film-grid figure, .album .memory-photo).collection-glass {
+    border-radius: clamp(.9rem, 3vw, 1.35rem);
+}
+.album .memory-photo.collection-glass {
+    background: linear-gradient(145deg, #fffaf8bf, #e7dceab3);
+    color: #3b2840;
+}
+.album .album-print,
+:is(.album-header, .cinema-header) .back-button {
+    box-shadow: inset 0 1px 1px #fffa, 0 3px 9px #261a3022;
+}
+.memory-dialog {
+    color: #fff9fc;
+    background: linear-gradient(140deg, #493949dc, #302838eb);
+    border-color: #fff8;
+    box-shadow: inset 0 1px 1px #fffc, 0 14px 34px #1f132c55;
+}
+.memory-dialog button {
+    background: linear-gradient(145deg, #fff3, #fff1);
+    border-color: #fff7;
+}
+.memory-toolbar output { color: #fceaf4; }
+
+@media (pointer: coarse) and (max-width: 767px),
+       (pointer: coarse) and (max-width: 960px) and (max-height: 600px) {
+    body.in-collection { position: relative; }
+    body.in-collection::before {
+        position: absolute;
+        background: linear-gradient(#24162655, #24162655),
+            url("fondo-movil.webp") center top / 100% auto repeat-y;
+    }
+    .experience .collection-glass::before { background-repeat: no-repeat, repeat-y; }
+    .experience .collection-glass { --glass-wash: #29182b90; }
+    .film-grid figure.collection-glass,
+    .album .memory-photo.collection-glass {
+        color: #fff9fc;
+        background: linear-gradient(145deg, #ffdee922, transparent 48%), #251a2ba6;
+    }
+    .album-page h2, .album-page p, .album .soundtrack a { color: #fff8fc; }
+    .album .album-print { text-shadow: none; background: #fff0f5db; }
+    .album .album-print[aria-pressed="true"] { background: #ffe0ed; border-color: #9c4475; }
+    .album .album-print-dark[aria-pressed="true"] { background: #e5dcf5; border-color: #59476b; }
 }
