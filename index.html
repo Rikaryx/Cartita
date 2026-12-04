@@ -1603,7 +1603,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 </style>
-<link rel="stylesheet" href="vidrio.css?v=6">
+<link rel="stylesheet" href="vidrio.css?v=7">
 </head>
 
 <body>
@@ -2040,7 +2040,8 @@ const homeLyricTrack = homeAmbience.querySelector("track").track;
 const minimizeLyricMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let lyricCue = null;
 let lyricWords = [];
-let lyricFrame = 0;
+let lyricTimer = 0;
+let lyricsVisible = false;
 
 homeLyricTrack.mode = "hidden";
 
@@ -2103,28 +2104,32 @@ function renderLyrics() {
     }
 }
 
-function playLyricFrames() {
+function syncLyricAnimation() {
+    clearTimeout(lyricTimer);
+    if (!lyricsVisible || document.hidden || homeView.hidden) return;
     renderLyrics();
-    lyricFrame = requestAnimationFrame(playLyricFrames);
+    if (lyricCue && homeLyrics.classList.contains("is-playing")) {
+        lyricTimer = setTimeout(syncLyricAnimation, 40);
+    }
 }
 
+new IntersectionObserver(([entry]) => {
+    lyricsVisible = entry.isIntersecting;
+    syncLyricAnimation();
+}, {rootMargin: "16px"}).observe(homeLyricLine.parentElement);
+document.addEventListener("visibilitychange", syncLyricAnimation);
 homeAmbience.addEventListener("playing", () => {
-    homeLyrics.hidden = false;
     homeLyrics.classList.add("is-playing");
-    if (!lyricFrame) playLyricFrames();
+    syncLyricAnimation();
 });
-
 for (const event of ["pause", "waiting", "ended"]) {
     homeAmbience.addEventListener(event, () => {
-        cancelAnimationFrame(lyricFrame);
-        lyricFrame = 0;
         homeLyrics.classList.remove("is-playing");
-        renderLyrics();
+        syncLyricAnimation();
     });
 }
-
-homeAmbience.addEventListener("seeked", renderLyrics);
-homeLyricTrack.addEventListener("cuechange", renderLyrics);
+homeAmbience.addEventListener("seeked", syncLyricAnimation);
+homeLyricTrack.addEventListener("cuechange", syncLyricAnimation);
 
 const scrubber = document.getElementById("scrubber");
 const elapsed = document.getElementById("elapsed");
@@ -2139,10 +2144,15 @@ function formatClock(seconds) {
     return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
 }
 
+let displayedSecond = -1;
+let displayedDuration = -1;
 function updateTimeline() {
     const duration = homeAmbience.duration;
     const ready = Number.isFinite(duration) && duration > 0;
-    const position = homeAmbience.currentTime;
+    const position = Math.floor(homeAmbience.currentTime);
+    if (position === displayedSecond && Object.is(duration, displayedDuration)) return;
+    displayedSecond = position;
+    displayedDuration = duration;
     elapsed.textContent = formatClock(position);
     remaining.textContent = ready ? "−" + formatClock(duration - position) : "−:−−";
     scrubber.disabled = rewind.disabled = forward.disabled = !ready;
@@ -2184,28 +2194,31 @@ let bevelFrame = 0;
 function alignBevels() {
     bevelFrame = 0;
     if (!phoneGlass.matches || homeView.hidden) return;
-    const width = document.documentElement.clientWidth;
-    const height = window.innerHeight;
+    const backdrop = document.body.getBoundingClientRect();
+    const {width, height} = backdrop;
     const scale = Math.max(width / 736, height / 1594);
     const zoom = 1.16;
     const photoWidth = 736 * scale;
     const photoHeight = 1594 * scale;
-    homeView.style.setProperty("--lens-size", photoWidth * zoom + "px " + photoHeight * zoom + "px");
     const boxes = Array.from(lenses, lens => lens.getBoundingClientRect());
+    homeView.style.setProperty("--lens-size", photoWidth * zoom + "px " + photoHeight * zoom + "px");
     lenses.forEach((lens, i) => {
         const box = boxes[i];
-        const x = ((width - photoWidth) / 2 - box.left) * zoom - box.width * (zoom - 1) / 2;
-        const y = ((height - photoHeight) / 2 - box.top) * zoom - box.height * (zoom - 1) / 2;
+        const x = ((width - photoWidth) / 2 + backdrop.left - box.left) * zoom - box.width * (zoom - 1) / 2;
+        const y = ((height - photoHeight) / 2 + backdrop.top - box.top) * zoom - box.height * (zoom - 1) / 2;
         lens.style.setProperty("--lens-position", x + "px " + y + "px");
     });
 }
 function scheduleBevels() {
     if (!bevelFrame && phoneGlass.matches && !homeView.hidden) bevelFrame = requestAnimationFrame(alignBevels);
 }
-window.addEventListener("scroll", scheduleBevels, {passive: true});
-window.addEventListener("resize", scheduleBevels);
+homeView.addEventListener("animationend", event => {
+    if (event.target === homeView) scheduleBevels();
+});
 phoneGlass.addEventListener("change", scheduleBevels);
-new ResizeObserver(scheduleBevels).observe(homeView);
+const bevelResize = new ResizeObserver(scheduleBevels);
+bevelResize.observe(homeView);
+bevelResize.observe(document.body);
 
 const letterView = document.getElementById("letterView");
 const skyView = document.getElementById("skyView");
@@ -2222,26 +2235,36 @@ const soundtracks = Array.from(document.querySelectorAll(".soundtrack"), panel =
     panel,
     view: panel.closest(".experience"),
     active: false,
-    player: null
+    player: null,
+    initialized: false
 }));
 
-window.onSpotifyIframeApiReady = api => {
-    for (const soundtrack of soundtracks) {
-        const frame = soundtrack.panel.querySelector("iframe");
-        const { title } = frame;
-        api.createController(frame, {
-            uri: "spotify:track:" + soundtrack.panel.dataset.track,
-            width: "100%",
-            height: 80
-        }, player => {
-            const embed = soundtrack.panel.querySelector("iframe");
-            embed.title = title;
-            embed.loading = "eager";
-            player.addListener("ready", () => {
-                soundtrack.player = player;
-                if (soundtrack.active) player.play();
-            });
+let spotifyApi;
+let spotifyRequested = false;
+function prepareSoundtrack(soundtrack) {
+    if (!spotifyApi || soundtrack.initialized) return;
+    soundtrack.initialized = true;
+    const frame = soundtrack.panel.querySelector("iframe");
+    const { title } = frame;
+    spotifyApi.createController(frame, {
+        uri: "spotify:track:" + soundtrack.panel.dataset.track,
+        width: "100%",
+        height: 80
+    }, player => {
+        const embed = soundtrack.panel.querySelector("iframe");
+        embed.title = title;
+        embed.loading = "eager";
+        player.addListener("ready", () => {
+            soundtrack.player = player;
+            if (soundtrack.active) player.play();
         });
+    });
+}
+
+window.onSpotifyIframeApiReady = api => {
+    spotifyApi = api;
+    for (const soundtrack of soundtracks) {
+        if (soundtrack.active) prepareSoundtrack(soundtrack);
     }
 };
 
@@ -2254,6 +2277,14 @@ function updateSoundtracks(view) {
         const fallback = soundtrack.panel.querySelector("iframe[data-src]");
         if (active) {
             if (fallback) fallback.src = fallback.dataset.src;
+            if (!spotifyRequested) {
+                spotifyRequested = true;
+                const script = document.createElement("script");
+                script.src = "https://open.spotify.com/embed/iframe-api/v1";
+                script.onerror = () => { spotifyRequested = false; };
+                document.head.appendChild(script);
+            }
+            prepareSoundtrack(soundtrack);
             soundtrack.player?.play();
         } else {
             if (fallback) fallback.removeAttribute("src");
@@ -2287,6 +2318,7 @@ function showView(view, focusTarget) {
     for (const screen of [homeView, letterView, skyView, albumView, cinemaView]) {
         screen.hidden = screen !== view;
     }
+    document.body.classList.toggle("at-home", view === homeView);
     overlay.classList.toggle("active", view === letterView && opened);
     if (view !== homeView) homeAmbience.pause();
     updateSoundtracks(view);
@@ -2507,16 +2539,18 @@ Gracias por existir 🤍.
 Gracias por elegirme 🤍.
 Te quiero más de lo que las palabras pueden explicar 🤍`;
 
+const letterText = document.createTextNode("");
+document.getElementById("typedText").appendChild(letterText);
 let i=0;
 function typeWriter(){
     if(i<text.length){
-        document.getElementById("typedText").innerHTML+=text.charAt(i);
+        letterText.appendData(text.charAt(i));
         i++;
         setTimeout(typeWriter,28);
     }
 }
 </script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+
 
 </body>
 </html>
