@@ -1,0 +1,189 @@
+.hug-card, #hugGame {
+    --pixel: "Pixelify Sans", ui-monospace, monospace;
+    color: #fff8f6;
+}
+.hug-card[hidden], #hugGame [hidden] { display: none; }
+.album .hug-card {
+    display: grid;
+    justify-items: start;
+    text-align: left;
+    margin: .85rem clamp(.75rem, 3.25vw, 1.9rem) 0;
+    padding: 1rem clamp(1rem, 4vw, 2rem);
+    width: calc(100% - 2 * clamp(.75rem, 3.25vw, 1.9rem));
+    overflow: hidden;
+    background: #42254c;
+    text-shadow: 0 2px 0 #31203f;
+}
+.hug-card canvas, .hug-card::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    z-index: -2;
+}
+.hug-card::after {
+    content: "";
+    width: 100%;
+    z-index: -1;
+    background: linear-gradient(90deg, #42254c 0%, #42254c00 90%), linear-gradient(90deg, #42254c calc(100% - 18rem), transparent calc(100% - 8rem));
+}
+.hug-label {
+    color: #ffd1df;
+    font: 700 .65rem/1.3 var(--interface-font);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+.hug-card strong {
+    max-width: 52%;
+    font: 600 clamp(1.3rem, 5.8vw, 2rem)/1.02 var(--pixel);
+    margin: .32rem 0 .7rem;
+    text-wrap: balance;
+}
+.hug-card .hug-play {
+    display: flex;
+    align-items: center;
+    gap: .48rem;
+    padding: .45rem .86rem;
+    font: 700 .82rem/1.1 var(--interface-font);
+    border-radius: 2rem;
+    background: #ffe3ea;
+    color: #48263f;
+    text-shadow: none;
+}
+.hug-play svg { width: .65rem; }
+.hug-card:hover .hug-play { background: white; }
+html:has(#hugGame[open]) { overflow: hidden; }
+#hugGame {
+    width: min(32rem, 95vw);
+    max-width: none;
+    max-height: 95vh;
+    max-height: 95dvh;
+    padding: 0;
+    margin: auto;
+    background: radial-gradient(circle at 35% 10%, #653361, transparent 60%), #2d203e;
+    border: 1px solid #ffe9f592;
+    border-radius: 1.65rem;
+    font: 500 1rem/1.35 var(--interface-font);
+    box-shadow: inset 0 1px 2px #ffffff78, 0 22px 80px #100a23a6;
+    overscroll-behavior: contain;
+}
+#hugGame::backdrop { background: #140c22c7; }
+#hugGame header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .5rem .7rem .5rem 1.15rem;
+}
+#hugGame h2, #hugGame h3 {
+    font: 600 clamp(1.12rem, 5.6vw, 1.6rem)/1.15 var(--pixel);
+    margin: 0;
+    text-shadow: 0 2px #301736;
+}
+#hugGame button {
+    background: #fff1;
+    color: inherit;
+    border: 1px solid #fff4;
+    cursor: pointer;
+    font: 650 1rem var(--interface-font);
+    border-radius: 1rem;
+    min-height: 44px;
+    touch-action: manipulation;
+}
+#hugGame button:focus-visible { outline: 3px solid #ffdf93; outline-offset: 2px; }
+#hugGame svg {
+    display: block;
+    width: 1.6rem;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#hugGame #closeHug { width: 44px; border-radius: 50%; flex-shrink: 0; }
+#hugGame canvas, .hug-card canvas { display: block; image-rendering: pixelated; }
+#hugScene { width: 100%; }
+.hug-panel { padding: .8rem 1.2rem 1rem; }
+.hug-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffdaaf;
+    font: 600 1rem var(--pixel);
+}
+.hug-progress canvas { width: 38%; max-width: 142px; }
+.hug-note {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 5rem;
+    font-size: clamp(.9rem, 4vw, 1.05rem);
+}
+.hug-note img { object-fit: cover; border-radius: .75rem; border: 2px solid #ffe3e9; }
+.hug-note p { margin: .35rem 0; text-wrap: pretty; }
+.hug-controls { display: flex; gap: .8rem; }
+#hugGame .hug-controls button, #hugGame #replayHug {
+    flex: 1;
+    height: 3.4rem;
+    background: linear-gradient(#ffe8e8, #ffb8d0);
+    color: #47203d;
+    box-shadow: inset 0 2px 0 #fff9, 0 4px #bc6e94;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+#hugGame .hug-controls button:first-child {
+    color: #fff;
+    background: linear-gradient(#786197, #56406e);
+    box-shadow: inset 0 2px 0 #fff3, 0 4px #38284d;
+}
+#hugGame .hug-controls button.held, #hugGame #replayHug:active { transform: translateY(3px); box-shadow: none; }
+.hug-panel small {
+    display: block;
+    margin-top: .95rem;
+    text-align: center;
+    color: #dfcce5;
+    font-size: .78rem;
+}
+#hugPrize {
+    padding: 1rem 1rem 1.6rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 27%, #ee8caa80, transparent 64%);
+}
+#hugPrize figure {
+    width: min(70%, 28vh, 15rem);
+    margin: 0 auto 1.6rem;
+    padding: .5rem;
+    transform: rotate(-4deg);
+    border-radius: .25rem;
+    background: #fff9ef;
+    color: #562f4c;
+    box-shadow: 0 8px 30px #13092466;
+}
+#hugPrize img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+#hugPrize figcaption { font: 600 1.38rem/1.3 Caveat, cursive; margin-top: .3rem; }
+#hugPrize h3 { color: #ffdfaa; outline: none; }
+#hugPrize p { margin: .75rem auto 1.2rem; max-width: 17rem; }
+#hugPrize #replayHug { padding: 0 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+    #hugPrize figure { animation: hugPhoto .52s ease-out; }
+    @keyframes hugPhoto { from { transform: translateY(1rem) rotate(3deg); opacity: .1; } }
+}
+@media (max-height: 670px) {
+    #hugGame { width: min(95vw, 64vh); }
+    .hug-panel { padding: .5rem .95rem .7rem; }
+    .hug-note { min-height: 4.45rem; }
+    #hugGame header { padding-block: .25rem; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+    #hugGame { width: min(96vw, 1100px, 202vh); }
+    #hugWalk, #hugPrize { display: grid; grid-template-columns: 55% 45%; align-items: center; }
+    .hug-panel { padding: .25rem .8rem .75rem; }
+    .hug-panel small { font-size: .72rem; }
+    .hug-note { font-size: .88rem; }
+    #hugPrize { grid-template-columns: 40% 60%; padding: .3rem 1rem 1rem; }
+    #hugPrize figure { width: min(85%, 40vh); margin-bottom: 0; }
+    #hugPrize figcaption { font-size: 1rem; }
+}
