@@ -1407,6 +1407,8 @@ body {
 <link rel="stylesheet" href="vidrio.css?v=11">
 <link rel="stylesheet" href="abrazo.css?v=1">
 <script defer src="abrazo.js?v=1"></script>
+<link rel="stylesheet" href="sunny-cine.css?v=1">
+<script defer src="sunny-cine.js?v=1"></script>
 </head>
 
 <body>
@@ -1452,6 +1454,12 @@ body {
             </p>
         </article>
     </section>
+    <div class="sunny-path" hidden>
+        <button type="button" id="sunny" aria-label="Acariciar a Sunny">
+            <canvas width="36" height="24" aria-hidden="true"></canvas>
+            <span class="sunny-bubble" role="status"></span>
+        </button>
+    </div>
     <div class="home-options">
         <button id="showLetter" type="button">
             <span class="home-icon emoji" aria-hidden="true">💌</span>
@@ -1504,159 +1512,171 @@ body {
         <button class="back-button" type="button" data-back>← Volver al inicio</button>
         <span class="cinema-icon emoji" aria-hidden="true">🎬</span>
         <h1 id="cinemaHeading" tabindex="-1">Películas vistas juntos</h1>
+        <div class="cinema-summary" hidden>
+            <div class="cinema-totals">
+                <div><strong id="movieCount"></strong><span>Películas vistas</span></div>
+                <div><strong id="movieTime"></strong><span>Tiempo aprox. juntos</span></div>
+            </div>
+            <button type="button" class="spin-button" id="openRoulette" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4.5-3m5-6C16 7 17 6 18 6h3m-3-3 3 3-3 3"/>
+                </svg>
+                Girar la ruleta
+            </button>
+        </div>
     </header>
     <ul class="film-grid" role="list">
-        <li>
+        <li data-minutes="112">
             <figure class="collection-glass">
                 <img src="posters/el-conjuro.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>El conjuro</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="134">
             <figure class="collection-glass">
                 <img src="posters/el-conjuro-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>El conjuro 2</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="111">
             <figure class="collection-glass">
                 <img src="posters/el-conjuro-el-diablo.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>El conjuro: El diablo me obligó a hacerlo</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="136">
             <figure class="collection-glass">
                 <img src="posters/el-conjuro-ultimos-ritos.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>El conjuro: Últimos ritos</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="99">
             <figure class="collection-glass">
                 <img src="posters/annabelle.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Annabelle</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="110">
             <figure class="collection-glass">
                 <img src="posters/annabelle-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Annabelle 2: La creación</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="106">
             <figure class="collection-glass">
                 <img src="posters/annabelle-3.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Annabelle 3</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="96">
             <figure class="collection-glass">
                 <img src="posters/la-monja.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>La monja</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="110">
             <figure class="collection-glass">
                 <img src="posters/la-monja-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>La monja 2</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="93">
             <figure class="collection-glass">
                 <img src="posters/la-maldicion-de-la-llorona.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>La maldición de la Llorona</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="123">
             <figure class="collection-glass">
                 <img src="posters/the-notebook.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>The Notebook</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="100">
             <figure class="collection-glass">
                 <img src="posters/que-paso-ayer.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>¿Qué pasó ayer?</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="102">
             <figure class="collection-glass">
                 <img src="posters/que-paso-ayer-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>¿Qué pasó ayer? 2</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="100">
             <figure class="collection-glass">
                 <img src="posters/que-paso-ayer-3.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>¿Qué pasó ayer? 3</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="92">
             <figure class="collection-glass">
                 <img src="posters/el-tarot-de-la-muerte.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>El tarot de la muerte</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="127">
             <figure class="collection-glass">
                 <img src="posters/jurassic-park.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Jurassic Park</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="117">
             <figure class="collection-glass">
                 <img src="posters/300.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>300</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="132">
             <figure class="collection-glass">
                 <img src="posters/call-me-by-your-name.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Call Me by Your Name</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="169">
             <figure class="collection-glass">
                 <img src="posters/interstellar.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Interstellar</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="155">
             <figure class="collection-glass">
                 <img src="posters/duna.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Duna 1</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="167">
             <figure class="collection-glass">
                 <img src="posters/duna-2.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Duna 2</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="77">
             <figure class="collection-glass">
                 <img src="posters/el-cadaver-de-la-novia.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>El cadáver de la novia</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="118">
             <figure class="collection-glass">
                 <img src="posters/3-metros-sobre-el-cielo.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>3 metros sobre el cielo</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="96">
             <figure class="collection-glass">
                 <img src="posters/evil-dead-el-despertar.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Evil Dead: El despertar</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="110">
             <figure class="collection-glass">
                 <img src="posters/evil-dead-en-llamas.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>Evil Dead: En llamas</figcaption>
             </figure>
         </li>
-        <li>
+        <li data-minutes="110">
             <figure class="collection-glass">
                 <img src="posters/quien-son-los-miller.webp" alt="" width="220" height="330" loading="lazy" decoding="async">
                 <figcaption>¿Quién &amp;$%! son los Miller?</figcaption>
@@ -1837,6 +1857,23 @@ body {
             <button id="replayHug" type="button">Volver a jugar</button>
         </div>
     </div>
+</dialog>
+
+<dialog id="roulette" aria-labelledby="rouletteHeading">
+    <form method="dialog">
+        <button aria-label="Cerrar ruleta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg>
+        </button>
+    </form>
+    <h2 id="rouletteHeading">¿Qué vemos hoy?</h2>
+    <div class="movie-reel" aria-hidden="true">
+        <div class="movie-strip"></div>
+    </div>
+    <div class="spin-result" role="status" aria-atomic="true">
+        <strong></strong>
+        <span></span>
+    </div>
+    <button type="button" id="spinAgain" class="spin-button">Volver a girar</button>
 </dialog>
 
 <dialog class="memory-dialog" id="memoryDialog" aria-label="Foto del álbum">

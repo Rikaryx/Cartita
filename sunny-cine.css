@@ -1,0 +1,208 @@
+/* Sunny walks along the top edge of the home buttons. */
+.sunny-path {
+    position: relative;
+    z-index: 2;
+    height: 46px;
+    margin: .25rem .6rem 0;
+}
+.sunny-path:not([hidden]) + .home-options { margin-top: 0; }
+#sunny {
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 72px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+#sunny canvas {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 2px 1px #3818274d);
+}
+#sunny:focus-visible { outline: 2px solid #fff2aa; outline-offset: 1px; }
+.sunny-bubble {
+    position: absolute;
+    top: 44%;
+    left: 100%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    padding: .36rem clamp(.3rem, 1.8vw, .75rem);
+    border-radius: 1rem 1rem 1rem .15rem;
+    font: 600 clamp(.84rem, 4.25vw, 1.05rem)/1.2 "Pixelify Sans", monospace;
+    background: #fff7ed;
+    color: #6b3049;
+    border: 2px solid #6b3049;
+    box-shadow: 0 2px #41263f55;
+}
+.sunny-bubble:empty { display: none; }
+#sunny.bubble-left .sunny-bubble {
+    left: auto;
+    right: 100%;
+    border-radius: 1rem 1rem .15rem 1rem;
+}
+
+/* Cinema statistics and poster roulette. */
+.cinema-header .cinema-icon {
+    position: absolute;
+    top: clamp(.9rem, 3vw, 1.8rem);
+    right: clamp(.9rem, 3vw, 1.8rem);
+    width: 2.6rem;
+    font-size: 1.28rem;
+}
+.cinema-header h1 { margin-top: .55rem; }
+.cinema-summary:not([hidden]) {
+    width: min(100%, 34rem);
+    display: grid;
+    justify-items: center;
+    gap: 1.05rem;
+    padding: .55rem 0 .35rem;
+}
+.cinema-totals {
+    display: grid;
+    width: 100%;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    color: #fff8f5;
+}
+.cinema-totals > div { display: grid; gap: .22rem; }
+.cinema-totals > div + div { border-left: 1px solid #ffebdc66; }
+.cinema-totals strong {
+    font: 600 clamp(1.28rem,5.6vw,2.25rem)/1.13 var(--display-font);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
+}
+.cinema-totals span { font-size: clamp(.74rem,2.7vw,.94rem); padding: 0 .3rem; }
+.cinema .spin-button, #roulette .spin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 46px;
+    padding: .75rem 1.45rem;
+    border: 1px solid #fff9;
+    border-radius: 2rem;
+    font: 700 .98rem/1.25 var(--interface-font);
+    color: #552846;
+    background: linear-gradient(115deg,#fff3da,#ffcddf 65%,#f8c6ee);
+    box-shadow: inset 0 1px 2px #ffffffe0,0 4px 12px #2e132d35;
+    cursor: pointer;
+}
+.spin-button svg, #roulette svg { width: 1.25rem; }
+#roulette button:focus-visible, .cinema .spin-button:focus-visible {
+    outline: 2px solid #fff5d4;
+    outline-offset: 3px;
+}
+html:has(#roulette[open]) { overflow: hidden; }
+#roulette {
+    --cell: min(42vw, 11.5rem, 29vh);
+    width: min(93vw, 32rem);
+    max-width: none;
+    max-height: 94vh;
+    max-height: 94dvh;
+    margin: auto;
+    padding: 0 0 1.35rem;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    border-radius: 1.7rem;
+    border: 1px solid #fff9;
+    background: radial-gradient(ellipse at 50% 22%, #ab5277, transparent 62%),linear-gradient(155deg,#563653,#251c31);
+    box-shadow: inset 0 2px 1px #fff6, 0 18px 72px #140e2299;
+    text-align: center;
+    color: #fff5ec;
+}
+#roulette::backdrop { background: #160b20bf; }
+#roulette form { position: absolute; top: .65rem; right: .65rem; }
+#roulette form button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #fff5;
+    border-radius: 50%;
+    background: #fff1;
+    color: inherit;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+}
+#roulette h2 {
+    font: 500 clamp(1.22rem,5.6vw,1.9rem)/1.2 var(--display-font);
+    margin: 1.3rem 3.5rem 1.35rem;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+.movie-reel {
+    position: relative;
+    padding: 1.45rem 0;
+    overflow: hidden;
+    background: #211427;
+    border-block: 1px solid #ffcbaa77;
+}
+.movie-reel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg,#1e1025dc,transparent 36%,transparent 64%,#1e1025dc),
+        repeating-linear-gradient(90deg,#ffdab2aa 0 9px,transparent 9px 18px) 0 7px / 100% 5px no-repeat,
+        repeating-linear-gradient(90deg,#ffdab2aa 0 9px,transparent 9px 18px) 0 calc(100% - 7px) / 100% 5px no-repeat;
+}
+.movie-reel::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border: .85rem solid transparent;
+    border-top: 1.05rem solid #ffdbac;
+    filter: drop-shadow(0 2px 3px #2d0e23aa);
+}
+.movie-strip {
+    display: flex;
+    position: relative;
+    left: 50%;
+    width: var(--cell);
+    transform: translateX(-50%);
+}
+.movie-strip img {
+    width: calc(100% - 12px);
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    flex: none;
+    margin: 0 6px;
+    border-radius: .7rem;
+    opacity: .8;
+}
+.movie-strip .chosen {
+    opacity: 1;
+    outline: 3px solid #ffdfaf;
+    box-shadow: 0 0 1.2rem #ffb08d99;
+}
+.spin-result {
+    display: grid;
+    align-content: center;
+    gap: .35rem;
+    padding: .85rem 1rem;
+    min-height: 6.5rem;
+}
+.spin-result strong {
+    font: 600 clamp(1.2rem,5vw,1.6rem)/1.15 var(--display-font);
+    text-wrap: balance;
+}
+.spin-result span { color: #ffdfbe; font-size: .94rem; }
+.spin-result span:empty { display: none; }
+#roulette .spin-button:disabled { opacity: .6; cursor: wait; }
+@media (max-height: 490px) {
+    #roulette { --cell: clamp(68px, 65vh - 9.5rem, 8.5rem); padding-bottom: .75rem; }
+    #roulette h2 { margin-block: 1rem; font-size: 1.3rem; }
+    #roulette form { top: .35rem; }
+    .movie-reel { padding-block: 1.1rem; }
+    .spin-result { min-height: 3.25rem; padding: .45rem; gap: .2rem; }
+    .spin-result strong { font-size: 1.1rem; }
+}
