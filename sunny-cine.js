@@ -2,90 +2,12 @@
     "use strict";
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const cinema = document.querySelector("#cinemaView");
-    const films = [...cinema.querySelectorAll(".film-grid li")].map(card => ({
-        title: card.querySelector("figcaption").textContent,
-        poster: card.querySelector("img").src,
-        minutes: Number(card.dataset.minutes)
-    }));
+    const films = [...cinema.querySelectorAll(".film-grid li")];
     const duration = minutes => Math.floor(minutes / 60) + " h " + (minutes % 60) + " min";
-    const dialog = document.querySelector("#roulette");
-    const strip = dialog.querySelector(".movie-strip");
-    const again = dialog.querySelector("#spinAgain");
-    const title = dialog.querySelector(".spin-result strong");
-    const time = dialog.querySelector(".spin-result span");
-    const open = cinema.querySelector("#openRoulette");
-    let lastPick, spin;
-
     cinema.querySelector("#movieCount").textContent = films.length;
-    const total = films.reduce((sum, film) => sum + film.minutes, 0);
+    const total = films.reduce((sum, film) => sum + Number(film.dataset.minutes), 0);
     cinema.querySelector("#movieTime").textContent = Number.isFinite(total) ? duration(total) : "—";
     cinema.querySelector(".cinema-summary").hidden = false;
-    open.disabled = films.length === 0;
-
-    function spinReel() {
-        if (again.disabled) return;
-        const choices = films.filter(film => film !== lastPick);
-        const pick = choices[Math.floor(Math.random() * choices.length)] || films[0];
-        const reel = films.filter(film => film !== pick);
-        for (let i = reel.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [reel[i], reel[j]] = [reel[j], reel[i]];
-        }
-        // Leave enough posters on both sides of the pointer, including in landscape.
-        const cards = reel.slice(0, 19);
-        cards.splice(Math.max(0, cards.length - 4), 0, pick);
-        const center = cards.indexOf(pick);
-        const posters = cards.map(film => {
-            const image = new Image();
-            image.alt = "";
-            image.fetchPriority = film === pick ? "high" : "low";
-            image.src = film.poster;
-            return image;
-        });
-        strip.replaceChildren(...posters);
-        const position = index => "translateX(" + (-100 * index - 50) + "%)";
-        strip.style.transform = position(center);
-        again.disabled = true;
-        title.textContent = "Eligiendo peli…";
-        time.textContent = "";
-        async function reveal() {
-            spin = null;
-            const poster = posters[center];
-            // Reduced motion skips the spin, so the cover may still be loading.
-            try {
-                await poster.decode();
-            } catch {
-                poster.alt = pick.title;
-            }
-            if (!dialog.open || !poster.isConnected) return;
-            lastPick = pick;
-            poster.classList.add("chosen");
-            title.textContent = pick.title;
-            time.textContent = pick.minutes ? duration(pick.minutes) : "";
-            again.disabled = false;
-        }
-        if (reduced.matches || !strip.animate || center < 4) {
-            reveal();
-            return;
-        }
-        spin = strip.animate([
-            { transform: position(3) },
-            { transform: position(center) }
-        ], { duration: 2450, easing: "cubic-bezier(.14,.58,.19,1)" });
-        spin.onfinish = reveal;
-    }
-
-    open.addEventListener("click", () => {
-        dialog.showModal();
-        spinReel();
-    });
-    again.addEventListener("click", spinReel);
-    dialog.addEventListener("close", () => {
-        spin?.cancel();
-        spin = null;
-        again.disabled = false;
-        strip.replaceChildren();
-    });
 
     const path = document.querySelector(".sunny-path");
     const pet = path.querySelector("#sunny");

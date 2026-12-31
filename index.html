@@ -1407,8 +1407,8 @@ body {
 <link rel="stylesheet" href="vidrio.css?v=11">
 <link rel="stylesheet" href="abrazo.css?v=1">
 <script defer src="abrazo.js?v=1"></script>
-<link rel="stylesheet" href="sunny-cine.css?v=1">
-<script defer src="sunny-cine.js?v=1"></script>
+<link rel="stylesheet" href="sunny-cine.css?v=2">
+<script defer src="sunny-cine.js?v=2"></script>
 </head>
 
 <body>
@@ -1517,12 +1517,6 @@ body {
                 <div><strong id="movieCount"></strong><span>Películas vistas</span></div>
                 <div><strong id="movieTime"></strong><span>Tiempo aprox. juntos</span></div>
             </div>
-            <button type="button" class="spin-button" id="openRoulette" aria-haspopup="dialog">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4.5-3m5-6C16 7 17 6 18 6h3m-3-3 3 3-3 3"/>
-                </svg>
-                Girar la ruleta
-            </button>
         </div>
     </header>
     <ul class="film-grid" role="list">
@@ -1857,23 +1851,6 @@ body {
             <button id="replayHug" type="button">Volver a jugar</button>
         </div>
     </div>
-</dialog>
-
-<dialog id="roulette" aria-labelledby="rouletteHeading">
-    <form method="dialog">
-        <button aria-label="Cerrar ruleta">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg>
-        </button>
-    </form>
-    <h2 id="rouletteHeading">¿Qué vemos hoy?</h2>
-    <div class="movie-reel" aria-hidden="true">
-        <div class="movie-strip"></div>
-    </div>
-    <div class="spin-result" role="status" aria-atomic="true">
-        <strong></strong>
-        <span></span>
-    </div>
-    <button type="button" id="spinAgain" class="spin-button">Volver a girar</button>
 </dialog>
 
 <dialog class="memory-dialog" id="memoryDialog" aria-label="Foto del álbum">
